@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LINE AI 應用與後台系統｜J3M 教學資源站</title>
 <meta name="description" content="LINE AI 應用與後台系統教你把 LINE 官方帳號接上 Google Apps Script、Google 試算表與 Gemini，做出能語音記帳與排提醒的 LINE 隨身特助、自動回覆的客服機器人，以及不用自己架伺服器的後台管理系統。">
+<link rel="canonical" href="https://j3mmarketing.github.io/training/topic/line/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
@@ -43,11 +44,14 @@
 .other{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px}
 .other .pill{width:40px;height:40px;font-size:14px;flex:none}
 .other b{flex:1;font-size:16px}
+.course-list span{white-space:normal}
 .other span.arr{color:var(--gold-text)}
 .mini-invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,40px);border-radius:24px;background:linear-gradient(135deg,rgba(245,184,0,.16),transparent 55%),var(--glass)}
 .mini-invite h2{margin:6px 0 6px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.3}
 .mini-invite p{margin:0;color:var(--ink-2)}
 @media (max-width:520px){.mats{grid-template-columns:1fr}}
+.extra-link{margin:14px 0 0;font-weight:700}
+.extra-link a{color:var(--gold-text);text-decoration:underline;text-decoration-thickness:1px}
 </style>
 <!-- schema:course -->
 <script type="application/ld+json">
@@ -58,7 +62,7 @@
       "@type": "Course",
       "@id": "https://j3mmarketing.github.io/training/topic/line/#course",
       "name": "J3M LINE AI 應用與後台系統：主題式 AI 教學",
-      "description": "用 LINE 加 Google Apps Script 打造專屬 AI 秘書：說一句話就記帳、排提醒、追專案，免費又不用架伺服器。",
+      "description": "LINE AI 應用與後台系統教你把 LINE 官方帳號接上 Google Apps Script、Google 試算表與 Gemini，做出能語音記帳與排提醒的 LINE 隨身特助、自動回覆的客服機器人，以及不用自己架伺服器的後台管理系統。",
       "url": "https://j3mmarketing.github.io/training/topic/line/",
       "inLanguage": "zh-Hant",
       "provider": {
@@ -171,18 +175,14 @@
     <div class="wrap">
       <div class="hero-text">
         <nav class="crumbs" aria-label="主題切換"><a href="../../">教學資源站</a><a href="../basic/">01 AI 基礎</a><a href="../workplace/">02 AI 職場應用</a><a href="../slides/">03 AI 簡報術</a><span class="here" aria-current="page">04 LINE AI 應用與後台系統</span><a href="../marketing/">05 AI 行銷術</a><a href="../video/">06 AI 影音</a><a href="../vibe/">07 Vibe Coding 與 3D 互動設計</a></nav>
-        <p class="kicker"><i></i>04 · LINE BOT · 2 份教材</p>
         <h1>LINE AI 應用與後台系統<i>．</i></h1>
         <span class="topic-bar" aria-hidden="true"></span>
         <p class="lead">LINE AI 應用與後台系統教你把 LINE 官方帳號接上 Google Apps Script、Google 試算表與 Gemini，做出能語音記帳與排提醒的 LINE 隨身特助、自動回覆的客服機器人，以及不用自己架伺服器的後台管理系統。</p>
-        <div class="glass outline"><span class="label">本節大綱</span><ol>
-        <li><b>➊</b><span>隨身特助串接：LINE 官方帳號接上 Google Apps Script 與 Gemini，用打字或講語音直接記帳、排待辦、追專案</span></li>
-        <li><b>➋</b><span>客服自動回覆：用 Google 試算表維護關鍵字規則表，客人問報名或上課資訊時自動回覆並留存記錄</span></li>
-        <li><b>➌</b><span>打造後台管理系統：把試算表與 Apps Script 變成免費後端，建出可集中管理資料、追蹤狀態與分眾推播的後台介面</span></li>
-      </ol></div>
+        <div class="byline"><span class="seal" aria-hidden="true">J3M</span><span><b>江惠君｜J3M 數學行銷人</b><small>主題 04 · 2 份教材 · 3 堂課</small></span></div>
+        <div class="glass outline"><span class="label">本節大綱</span><ol><li><b>➊</b><span>隨身特助串接：LINE 官方帳號接上 Google Apps Script 與 Gemini，用打字或講語音直接記帳、排待辦、追專案</span></li><li><b>➋</b><span>客服自動回覆：用 Google 試算表維護關鍵字規則表，客人問報名或上課資訊時自動回覆並留存記錄</span></li><li><b>➌</b><span>打造後台管理系統：把試算表與 Apps Script 變成免費後端，建出可集中管理資料、追蹤狀態與分眾推播的後台介面</span></li></ol></div>
         <div class="cta-row">
           <a class="book lg" href="#materials">看 2 份教材 <span aria-hidden="true">↓</span></a>
-          <a class="ghost" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9ALINE%20AI%20%E7%A7%98%E6%9B%B8">邀請這堂課</a>
+          <a class="ghost" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9ALINE%20AI%20%E6%87%89%E7%94%A8%E8%88%87%E5%BE%8C%E5%8F%B0%E7%B3%BB%E7%B5%B1">邀請這堂課</a>
           <a class="ghost" href="https://line.me/R/ti/p/@621wbdum" target="_blank" rel="noopener">加入 LINE@ 聯繫</a>
         </div>
       </div>
@@ -201,7 +201,8 @@
       <div class="body"><h3>LINE AI 專案管理助理</h3><p class="sub">9 步驟打造會提醒你的 LINE 秘書</p><p class="desc">在 LINE 說一句「我收到一個新案件：年終尾牙活動」，助理就問進度、排好下一步，到期當天早上提醒你；「明天下午兩點去場地勘查」會在當天早上和時間前 10 分鐘各提醒一次；「計程車去客戶公司 350 元」自動記進收支紀錄。從建立範本副本、申請 LINE 官方帳號與 Gemini 金鑰，到選單一鍵設定，每一步都有截圖、檢查點與常見問題，並附建案與活動企劃兩組流程範例。</p>
       <ul class="tags"><li>LINE Bot</li><li>Apps Script</li><li>Gemini</li><li>免費</li></ul>
       <span class="go"><span>開始教學</span><span aria-hidden="true">→</span></span></div>
-    </a><a class="glass mat tilt reveal" data-tilt="5" data-stack="1" href="../../line-bot/" style="transition-delay:80ms">
+    </a>
+    <a class="glass mat tilt reveal" data-tilt="5" data-stack="1" href="../../line-bot/" style="transition-delay:80ms">
       <div class="cover" style="background-color:#086434;background-image:radial-gradient(circle at 100% 0, rgba(255,255,255,0.18) 0 64px, transparent 65px), radial-gradient(circle at 0 100%, rgba(255,255,255,0.12) 0 84px, transparent 85px);background-size:auto"><span class="kind">手冊</span><span class="newtag">NEW</span><span class="no">02</span></div>
       <div class="body"><h3>LINE Bot 客服機器人</h3><p class="sub">用 Google 試算表設定關鍵字自動回覆</p><p class="desc">客人一直問報名方式、上課時間、影片網址，與其一則一則回，不如先把關鍵字與回覆內容寫進 Google 試算表，交給 LINE 自動回。五個步驟做完就能用：建立規則表、貼上程式、設定 Token、部署與 Webhook、實機測試，全程不用寫程式，之後要改回覆內容也只要回去改試算表。頁面採一次一步的教學版面，附實機截圖、常見問題與資源連結，並對應 YouTube 影片「LINE 客服也能自動回覆」。</p>
       <ul class="tags"><li>LINE Bot</li><li>Google 試算表</li><li>關鍵字回覆</li><li>免寫程式</li></ul>
@@ -210,25 +211,10 @@
     </div>
   </section>
 
-  <section class="wrap sec" id="others">
-    <div class="sec-head reveal">
-      <div><h2>繼續逛其他主題</h2></div>
-    </div>
-    <div class="others reveal"><a class="glass other tilt" data-tilt="6" href="../slides/"><span class="pill" style="background:#8F6A08">01</span><b>AI 簡報術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../video/"><span class="pill" style="background:#2B2D42">02</span><b>AI 影片</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../vibe/"><span class="pill" style="background:#1F6F5C">03</span><b>Vibe Coding</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../3d/"><span class="pill" style="background:#5B4B8A">04</span><b>3D 互動網頁</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../knowledge/"><span class="pill" style="background:#7A4E2D">06</span><b>AI 小知識</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../workplace/"><span class="pill" style="background:#1F3A5F">07</span><b>AI 職場應用</b><span class="arr" aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="wrap sec">
-    <div class="glass mini-invite reveal">
-      <div><h2>把「LINE AI 應用與後台系統」帶到你的單位。</h2><p>企業內訓、公部門研習、大專院校講座，都可以來信討論。</p></div>
-      <div class="cta-row" style="margin:0">
-        <a class="book lg" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9ALINE%20AI%20%E7%A7%98%E6%9B%B8"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>寫信邀課</a>
-        <a class="ghost" href="../../aboutme/">看講師經歷 →</a>
-      </div>
-    </div>
-  </section>
   <section class="wrap sec" id="courses">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div><h2>收錄課程</h2></div>
+      
     </div>
     <ol class="course-list">
       <li><strong>LINE 隨身特助</strong><span>文字與語音訊息智慧判讀，自動記帳、排待辦、追專案與定時提醒</span></li>
@@ -236,6 +222,24 @@
       <li><strong>打造 LINE 後台管理系統</strong><span>以試算表與 Apps Script 建置管理後台與分眾推播流程</span></li>
     </ol>
   </section>
+
+  <section class="wrap sec" id="others">
+    <div class="sec-head reveal">
+      <div><h2>繼續逛其他主題</h2></div>
+    </div>
+    <div class="others reveal"><a class="glass other tilt" data-tilt="6" href="../basic/"><span class="pill" style="background:#4A5568">01</span><b>AI 基礎</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../workplace/"><span class="pill" style="background:#1F3A5F">02</span><b>AI 職場應用</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../slides/"><span class="pill" style="background:#8F6A08">03</span><b>AI 簡報術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../marketing/"><span class="pill" style="background:#8A3B2E">05</span><b>AI 行銷術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../video/"><span class="pill" style="background:#2B2D42">06</span><b>AI 影音</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../vibe/"><span class="pill" style="background:#1F6F5C">07</span><b>Vibe Coding 與 3D 互動設計</b><span class="arr" aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="glass mini-invite reveal">
+      <div><h2>把「LINE AI 應用與後台系統」帶到你的單位。</h2><p>企業內訓、公部門研習、大專院校講座，都可以來信討論。</p></div>
+      <div class="cta-row" style="margin:0">
+        <a class="book lg" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9ALINE%20AI%20%E6%87%89%E7%94%A8%E8%88%87%E5%BE%8C%E5%8F%B0%E7%B3%BB%E7%B5%B1"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>寫信邀課</a>
+        <a class="ghost" href="../../aboutme/">看講師經歷 →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap sec" id="faq">
     <div class="sec-head">
       <div><h2>LINE AI 應用與後台系統常見問題</h2></div>
@@ -276,7 +280,7 @@
 
 <script type="module">
 import { mountStack } from '../../assets/j3m-stack.js';
-mountStack([{"kicker": "手冊 · 05-01", "title": "LINE AI 專案管理助理", "desc": "9 步驟打造會提醒你的 LINE 秘書", "foot": "開始教學 →", "color": "#0a7a40", "motif": 4, "mark": "01", "href": "../../line-assistant/", "ext": false, "tip": {"title": "LINE AI 專案管理助理", "body": "在 LINE 說一句「我收到一個新案件：年終尾牙活動」，助理就問進度、排好下一步，到期當天早上提醒你；「明天下午兩點去場地勘查」會在當天早上…", "go": "開始教學 →"}}, {"kicker": "手冊 · 05-02", "title": "LINE Bot 客服機器人", "desc": "用 Google 試算表設定關鍵字自動回覆", "foot": "開始教學 →", "color": "#086434", "motif": 4, "mark": "02", "href": "../../line-bot/", "ext": false, "tip": {"title": "LINE Bot 客服機器人", "body": "客人一直問報名方式、上課時間、影片網址，與其一則一則回，不如先把關鍵字與回覆內容寫進 Google 試算表，交給 LINE 自動回。五個步驟…", "go": "開始教學 →"}}, {"kicker": "本節大綱 ➊", "title": "串接", "desc": "LINE 官方帳號接上 Apps Script", "foot": "往下看本節教材 ↓", "color": "#064926", "motif": 4, "mark": "➊", "href": "#materials", "ext": false, "tip": {"title": "➊ 串接：LINE 官方帳號接上 Apps Script", "body": "LINE AI 應用與後台系統 的第 1 段。", "go": "點擊看本節教材 ↓"}}, {"kicker": "本節大綱 ➋", "title": "AI 判斷", "desc": "Gemini 看懂記帳、待辦與專案", "foot": "往下看本節教材 ↓", "color": "#053f21", "motif": 4, "mark": "➋", "href": "#materials", "ext": false, "tip": {"title": "➋ AI 判斷：Gemini 看懂記帳、待辦與專案", "body": "LINE AI 應用與後台系統 的第 2 段。", "go": "點擊看本節教材 ↓"}}, {"kicker": "本節大綱 ➌", "title": "延伸", "desc": "群組通知、表單與日曆提醒", "foot": "往下看本節教材 ↓", "color": "#04361c", "motif": 4, "mark": "➌", "href": "#materials", "ext": false, "tip": {"title": "➌ 延伸：群組通知、表單與日曆提醒", "body": "LINE AI 應用與後台系統 的第 3 段。", "go": "點擊看本節教材 ↓"}}]);
+mountStack([{"kicker": "手冊 · 04-01", "title": "LINE AI 專案管理助理", "desc": "9 步驟打造會提醒你的 LINE 秘書", "foot": "開始教學 →", "color": "#0a7a40", "motif": 3, "mark": "01", "href": "../../line-assistant/", "ext": false, "tip": {"title": "LINE AI 專案管理助理", "body": "在 LINE 說一句「我收到一個新案件：年終尾牙活動」，助理就問進度、排好下一步，到期當天早上提醒你；「明天下午兩點去場地勘查」會在當天早上…", "go": "開始教學 →"}}, {"kicker": "手冊 · 04-02", "title": "LINE Bot 客服機器人", "desc": "用 Google 試算表設定關鍵字自動回覆", "foot": "開始教學 →", "color": "#086434", "motif": 3, "mark": "02", "href": "../../line-bot/", "ext": false, "tip": {"title": "LINE Bot 客服機器人", "body": "客人一直問報名方式、上課時間、影片網址，與其一則一則回，不如先把關鍵字與回覆內容寫進 Google 試算表，交給 LINE 自動回。五個步驟…", "go": "開始教學 →"}}, {"kicker": "本節大綱 ➊", "title": "隨身特助串接", "desc": "LINE 官方帳號接上 Google Apps Script 與 Gemini，用打字或講語音直接記帳、排待辦、追專案", "foot": "往下看 ↓", "color": "#064926", "motif": 3, "mark": "➊", "href": "#materials", "ext": false, "tip": {"title": "➊ 隨身特助串接", "body": "LINE 官方帳號接上 Google Apps Script 與 Gemini，用打字或講語音直接記帳、排待辦、追專案", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➋", "title": "客服自動回覆", "desc": "用 Google 試算表維護關鍵字規則表，客人問報名或上課資訊時自動回覆並留存記錄", "foot": "往下看 ↓", "color": "#053f21", "motif": 3, "mark": "➋", "href": "#materials", "ext": false, "tip": {"title": "➋ 客服自動回覆", "body": "用 Google 試算表維護關鍵字規則表，客人問報名或上課資訊時自動回覆並留存記錄", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➌", "title": "打造後台管理系統", "desc": "把試算表與 Apps Script 變成免費後端，建出可集中管理資料、追蹤狀態與分眾推播的後台介面", "foot": "往下看 ↓", "color": "#04361c", "motif": 3, "mark": "➌", "href": "#materials", "ext": false, "tip": {"title": "➌ 打造後台管理系統", "body": "把試算表與 Apps Script 變成免費後端，建出可集中管理資料、追蹤狀態與分眾推播的後台介面", "go": "點擊往下看 ↓"}}]);
 </script>
 </body>
 </html>
