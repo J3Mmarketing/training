@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 影音｜J3M 教學資源站</title>
 <meta name="description" content="AI 影音教你用 Gemini 生成腳本與分鏡、用 AI 配音與字幕，套用 101 項動態特效；並示範用 Claude 或 Gemini 下指令，不開剪輯軟體也能完成 7 分鐘橫版教學長片。">
+<link rel="canonical" href="https://j3mmarketing.github.io/training/topic/video/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
@@ -43,11 +44,14 @@
 .other{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px}
 .other .pill{width:40px;height:40px;font-size:14px;flex:none}
 .other b{flex:1;font-size:16px}
+.course-list span{white-space:normal}
 .other span.arr{color:var(--gold-text)}
 .mini-invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,40px);border-radius:24px;background:linear-gradient(135deg,rgba(245,184,0,.16),transparent 55%),var(--glass)}
 .mini-invite h2{margin:6px 0 6px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.3}
 .mini-invite p{margin:0;color:var(--ink-2)}
 @media (max-width:520px){.mats{grid-template-columns:1fr}}
+.extra-link{margin:14px 0 0;font-weight:700}
+.extra-link a{color:var(--gold-text);text-decoration:underline;text-decoration-thickness:1px}
 </style>
 <!-- schema:course -->
 <script type="application/ld+json">
@@ -57,8 +61,8 @@
     {
       "@type": "Course",
       "@id": "https://j3mmarketing.github.io/training/topic/video/#course",
-      "name": "J3M AI 影片：主題式 AI 教學",
-      "description": "從拍完到上架之間的實作流程：字幕、特效與自動化處理。",
+      "name": "J3M AI 影音：主題式 AI 教學",
+      "description": "AI 影音教你用 Gemini 生成腳本與分鏡、用 AI 配音與字幕，套用 101 項動態特效；並示範用 Claude 或 Gemini 下指令，不開剪輯軟體也能完成 7 分鐘橫版教學長片。",
       "url": "https://j3mmarketing.github.io/training/topic/video/",
       "inLanguage": "zh-Hant",
       "provider": {
@@ -89,7 +93,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "AI 影片",
+          "name": "AI 影音",
           "item": "https://j3mmarketing.github.io/training/topic/video/"
         }
       ]
@@ -179,20 +183,15 @@
     <div class="wrap">
       <div class="hero-text">
         <nav class="crumbs" aria-label="主題切換"><a href="../../">教學資源站</a><a href="../basic/">01 AI 基礎</a><a href="../workplace/">02 AI 職場應用</a><a href="../slides/">03 AI 簡報術</a><a href="../line/">04 LINE AI 應用與後台系統</a><a href="../marketing/">05 AI 行銷術</a><span class="here" aria-current="page">06 AI 影音</span><a href="../vibe/">07 Vibe Coding 與 3D 互動設計</a></nav>
-        <p class="kicker"><i></i>06 · VIDEO · 2 份教材</p>
         <h1>AI 影音<i>．</i></h1>
         <span class="topic-bar" aria-hidden="true"></span>
         <p class="lead">AI 影音教你用 Gemini 生成腳本與分鏡、用 AI 配音與字幕，套用 101 項動態特效；並示範用 Claude 或 Gemini 下指令，不開剪輯軟體也能完成 7 分鐘橫版教學長片。</p>
-        <div class="glass outline"><span class="label">本節大綱</span><ol>
-        <li><b>➊</b><span>腳本與分鏡：用 Gemini 生成有節奏的短影音腳本與分鏡圖，整合多媒體素材</span></li>
-        <li><b>➋</b><span>配音、數字人與字幕：用 AI 工具產出自然旁白與訓練數字人，再用 FFmpeg 與 ASS 字幕完成切分、樣式與燒錄</span></li>
-        <li><b>➌</b><span>動態特效與自動化上架：規劃時間軸並套用 101 項動態特效，加上去背、轉場與批次渲染，完成一支可上架短影音</span></li>
-        <li><b>➍</b><span>不開剪輯軟體做 7 分鐘長片：用 Claude 或 Gemini 整理場景表與語音對時指令，串接螢幕錄影、步驟清單、重點標框與配樂，示範用指令輸出完整橫版教學長片</span></li>
-      </ol></div>
-  <p><a href="https://youtu.be/CKKZ3gSy1RA" target="_blank" rel="noopener">看實際作品：不開剪輯軟體的 7 分鐘長片 ↗</a></p>
+        <div class="byline"><span class="seal" aria-hidden="true">J3M</span><span><b>江惠君｜J3M 數學行銷人</b><small>主題 06 · 2 份教材 · 4 堂課</small></span></div>
+        <div class="glass outline"><span class="label">本節大綱</span><ol><li><b>➊</b><span>腳本與分鏡：用 Gemini 生成有節奏的短影音腳本與分鏡圖，整合多媒體素材</span></li><li><b>➋</b><span>配音、數字人與字幕：用 AI 工具產出自然旁白與訓練數字人，再用 FFmpeg 與 ASS 字幕完成切分、樣式與燒錄</span></li><li><b>➌</b><span>動態特效與自動化上架：規劃時間軸並套用 101 項動態特效，加上去背、轉場與批次渲染，完成一支可上架短影音</span></li><li><b>➍</b><span>不開剪輯軟體做 7 分鐘長片：用 Claude 或 Gemini 整理場景表與語音對時指令，串接螢幕錄影、步驟清單、重點標框與配樂，靠指令一次輸出完整橫版教學長片</span></li></ol></div>
+        <p class="extra-link"><a href="https://youtu.be/CKKZ3gSy1RA" target="_blank" rel="noopener">看實際作品：不開剪輯軟體的 7 分鐘長片 <span aria-hidden="true">↗</span></a></p>
         <div class="cta-row">
           <a class="book lg" href="#materials">看 2 份教材 <span aria-hidden="true">↓</span></a>
-          <a class="ghost" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E5%BD%B1%E7%89%87">邀請這堂課</a>
+          <a class="ghost" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E5%BD%B1%E9%9F%B3">邀請這堂課</a>
           <a class="ghost" href="https://line.me/R/ti/p/@621wbdum" target="_blank" rel="noopener">加入 LINE@ 聯繫</a>
         </div>
       </div>
@@ -211,8 +210,9 @@
       <div class="body"><h3>短影音上字幕實戰手冊</h3><p class="sub">FFmpeg 與 ASS 字幕完整流程</p><p class="desc">用 FFmpeg 與 ASS 字幕製作直式短影音字幕的完整流程：語句邊界偵測、字卡切分、樣式設定、燒錄畫面、響度正規化，附常見坑速查與學員練習。</p>
       <ul class="tags"><li>FFmpeg</li><li>ASS 字幕</li><li>短影音</li><li>自動化</li></ul>
       <span class="go"><span>開啟手冊</span><span aria-hidden="true">→</span></span></div>
-    </a><a class="glass mat tilt reveal" data-tilt="5" data-stack="1" href="../../motion-craft/" style="transition-delay:80ms">
-      <div class="cover" style="background-color:#232536;background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 14px);background-size:auto"><span class="kind">圖鑑</span><span class="newtag">NEW</span><span class="no">02</span></div>
+    </a>
+    <a class="glass mat tilt reveal" data-tilt="5" data-stack="1" href="../../motion-craft/" style="transition-delay:80ms">
+      <div class="cover" style="background-color:#232536;background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 14px);background-size:auto"><span class="kind">圖鑑</span><span class="no">02</span></div>
       <div class="body"><h3>動態技法圖鑑</h3><p class="sub">101 項影片特效與 AI 提示詞</p><p class="desc">整合 J3M 特效庫 30 項、HyperFrames 十二式、去背與轉場、外部 51 式特效包與片尾規格，共 101 項影片特效，每一項都有循環動態示意、實作要點與執行指令。可依影片段落與用途篩選，勾選多項即可產生整支影片的特效時間軸提示詞；另附 319 項網頁動態索引。</p>
       <ul class="tags"><li>影片特效</li><li>HyperFrames</li><li>去背疊層</li><li>AI 提示詞</li></ul>
       <span class="go"><span>開啟圖鑑</span><span aria-hidden="true">→</span></span></div>
@@ -220,33 +220,36 @@
     </div>
   </section>
 
-  <section class="wrap sec" id="others">
-    <div class="sec-head reveal">
-      <div><h2>繼續逛其他主題</h2></div>
-    </div>
-    <div class="others reveal"><a class="glass other tilt" data-tilt="6" href="../slides/"><span class="pill" style="background:#8F6A08">01</span><b>AI 簡報術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../vibe/"><span class="pill" style="background:#1F6F5C">03</span><b>Vibe Coding</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../3d/"><span class="pill" style="background:#5B4B8A">04</span><b>3D 互動網頁</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../line/"><span class="pill" style="background:#0A7A40">05</span><b>LINE AI 應用與後台系統</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../knowledge/"><span class="pill" style="background:#7A4E2D">06</span><b>AI 小知識</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../workplace/"><span class="pill" style="background:#1F3A5F">07</span><b>AI 職場應用</b><span class="arr" aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="wrap sec">
-    <div class="glass mini-invite reveal">
-      <div><h2>把「AI 影片」帶到你的單位。</h2><p>企業內訓、公部門研習、大專院校講座，都可以來信討論。</p></div>
-      <div class="cta-row" style="margin:0">
-        <a class="book lg" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E5%BD%B1%E7%89%87"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>寫信邀課</a>
-        <a class="ghost" href="../../aboutme/">看講師經歷 →</a>
-      </div>
-    </div>
-  </section>
   <section class="wrap sec" id="courses">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div><h2>收錄課程</h2></div>
+      
     </div>
     <ol class="course-list">
-      <li><strong>短影音製作(1) — Gemini 生成短影音腳本、AI 分鏡圖生成與多媒體工具整合</strong><span></span></li>
-      <li><strong>短影音製作(2) — AI 工具配音、字幕處理、數字人訓練，實作完成一支短影音</strong><span></span></li>
+      <li><strong>短影音製作(1) — Gemini 生成短影音腳本、AI 分鏡圖生成與多媒體工具整合</strong></li>
+      <li><strong>短影音製作(2) — AI 工具配音、字幕處理、數字人訓練，實作完成一支短影音</strong></li>
       <li><strong>AI 影片產製與後製自動化</strong><span>從腳本、配音、字幕到動態特效的完整成片流程</span></li>
       <li><strong>不開剪輯軟體，靠指令完成 7 分鐘長片</strong><span>用 Claude 或 Gemini 搭配自動化腳本、語音對時與 FFmpeg，直接產出帶步驟導覽與重點框的橫版教學長片</span></li>
     </ol>
   </section>
+
+  <section class="wrap sec" id="others">
+    <div class="sec-head reveal">
+      <div><h2>繼續逛其他主題</h2></div>
+    </div>
+    <div class="others reveal"><a class="glass other tilt" data-tilt="6" href="../basic/"><span class="pill" style="background:#4A5568">01</span><b>AI 基礎</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../workplace/"><span class="pill" style="background:#1F3A5F">02</span><b>AI 職場應用</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../slides/"><span class="pill" style="background:#8F6A08">03</span><b>AI 簡報術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../line/"><span class="pill" style="background:#0A7A40">04</span><b>LINE AI 應用與後台系統</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../marketing/"><span class="pill" style="background:#8A3B2E">05</span><b>AI 行銷術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../vibe/"><span class="pill" style="background:#1F6F5C">07</span><b>Vibe Coding 與 3D 互動設計</b><span class="arr" aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="glass mini-invite reveal">
+      <div><h2>把「AI 影音」帶到你的單位。</h2><p>企業內訓、公部門研習、大專院校講座，都可以來信討論。</p></div>
+      <div class="cta-row" style="margin:0">
+        <a class="book lg" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E5%BD%B1%E9%9F%B3"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>寫信邀課</a>
+        <a class="ghost" href="../../aboutme/">看講師經歷 →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap sec" id="faq">
     <div class="sec-head">
       <div><h2>AI 影音常見問題</h2></div>
@@ -291,7 +294,7 @@
 
 <script type="module">
 import { mountStack } from '../../assets/j3m-stack.js';
-mountStack([{"kicker": "手冊 · 02-01", "title": "短影音上字幕實戰手冊", "desc": "FFmpeg 與 ASS 字幕完整流程", "foot": "開啟手冊 →", "color": "#2b2d42", "motif": 1, "mark": "01", "href": "../../shorts-subtitle/", "ext": false, "tip": {"title": "短影音上字幕實戰手冊", "body": "用 FFmpeg 與 ASS 字幕製作直式短影音字幕的完整流程：語句邊界偵測、字卡切分、樣式設定、燒錄畫面、響度正規化，附常見坑速查與學員練…", "go": "開啟手冊 →"}}, {"kicker": "圖鑑 · 02-02", "title": "動態技法圖鑑", "desc": "101 項影片特效與 AI 提示詞", "foot": "開啟圖鑑 →", "color": "#232536", "motif": 1, "mark": "02", "href": "../../motion-craft/", "ext": false, "tip": {"title": "動態技法圖鑑", "body": "整合 J3M 特效庫 30 項、HyperFrames 十二式、去背與轉場、外部 51 式特效包與片尾規格，共 101 項影片特效，每一項都…", "go": "開啟圖鑑 →"}}, {"kicker": "本節大綱 ➊", "title": "字幕", "desc": "切分、樣式與燒錄", "foot": "往下看本節教材 ↓", "color": "#1a1b28", "motif": 1, "mark": "➊", "href": "#materials", "ext": false, "tip": {"title": "➊ 字幕：切分、樣式與燒錄", "body": "AI 影片 的第 1 段。", "go": "點擊看本節教材 ↓"}}, {"kicker": "本節大綱 ➋", "title": "特效", "desc": "101 項動態與時間軸規劃", "foot": "往下看本節教材 ↓", "color": "#161722", "motif": 1, "mark": "➋", "href": "#materials", "ext": false, "tip": {"title": "➋ 特效：101 項動態與時間軸規劃", "body": "AI 影片 的第 2 段。", "go": "點擊看本節教材 ↓"}}, {"kicker": "本節大綱 ➌", "title": "自動化", "desc": "去背、轉場與批次渲染", "foot": "往下看本節教材 ↓", "color": "#13141d", "motif": 1, "mark": "➌", "href": "#materials", "ext": false, "tip": {"title": "➌ 自動化：去背、轉場與批次渲染", "body": "AI 影片 的第 3 段。", "go": "點擊看本節教材 ↓"}}]);
+mountStack([{"kicker": "手冊 · 06-01", "title": "短影音上字幕實戰手冊", "desc": "FFmpeg 與 ASS 字幕完整流程", "foot": "開啟手冊 →", "color": "#2b2d42", "motif": 5, "mark": "01", "href": "../../shorts-subtitle/", "ext": false, "tip": {"title": "短影音上字幕實戰手冊", "body": "用 FFmpeg 與 ASS 字幕製作直式短影音字幕的完整流程：語句邊界偵測、字卡切分、樣式設定、燒錄畫面、響度正規化，附常見坑速查與學員練…", "go": "開啟手冊 →"}}, {"kicker": "圖鑑 · 06-02", "title": "動態技法圖鑑", "desc": "101 項影片特效與 AI 提示詞", "foot": "開啟圖鑑 →", "color": "#232536", "motif": 5, "mark": "02", "href": "../../motion-craft/", "ext": false, "tip": {"title": "動態技法圖鑑", "body": "整合 J3M 特效庫 30 項、HyperFrames 十二式、去背與轉場、外部 51 式特效包與片尾規格，共 101 項影片特效，每一項都…", "go": "開啟圖鑑 →"}}, {"kicker": "本節大綱 ➊", "title": "腳本與分鏡", "desc": "用 Gemini 生成有節奏的短影音腳本與分鏡圖，整合多媒體素材", "foot": "往下看 ↓", "color": "#1a1b28", "motif": 5, "mark": "➊", "href": "#materials", "ext": false, "tip": {"title": "➊ 腳本與分鏡", "body": "用 Gemini 生成有節奏的短影音腳本與分鏡圖，整合多媒體素材", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➋", "title": "配音、數字人與字幕", "desc": "用 AI 工具產出自然旁白與訓練數字人，再用 FFmpeg 與 ASS 字幕完成切分、樣式與燒錄", "foot": "往下看 ↓", "color": "#161722", "motif": 5, "mark": "➋", "href": "#materials", "ext": false, "tip": {"title": "➋ 配音、數字人與字幕", "body": "用 AI 工具產出自然旁白與訓練數字人，再用 FFmpeg 與 ASS 字幕完成切分、樣式與燒錄", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➌", "title": "動態特效與自動化上架", "desc": "規劃時間軸並套用 101 項動態特效，加上去背、轉場與批次渲染，完成一支可上架短影音", "foot": "往下看 ↓", "color": "#13141d", "motif": 5, "mark": "➌", "href": "#materials", "ext": false, "tip": {"title": "➌ 動態特效與自動化上架", "body": "規劃時間軸並套用 101 項動態特效，加上去背、轉場與批次渲染，完成一支可上架短影音", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➍", "title": "不開剪輯軟體做 7 分鐘長片", "desc": "用 Claude 或 Gemini 整理場景表與語音對時指令，串接螢幕錄影、步驟清單、重點標框與配樂，靠指令一次輸出完整橫版教學長片", "foot": "往下看 ↓", "color": "#0f1018", "motif": 5, "mark": "➍", "href": "#materials", "ext": false, "tip": {"title": "➍ 不開剪輯軟體做 7 分鐘長片", "body": "用 Claude 或 Gemini 整理場景表與語音對時指令，串接螢幕錄影、步驟清單、重點標框與配樂，靠指令一次輸出完整橫版教學長片", "go": "點擊往下看 ↓"}}]);
 </script>
 </body>
 </html>
