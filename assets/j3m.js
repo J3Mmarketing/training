@@ -2,6 +2,7 @@
    放在 <head> 一般載入（不加 defer），讓深淺色在畫面出現前就套用。 */
 (function () {
   var root = document.documentElement;
+  root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(pointer: fine)').matches;
 
