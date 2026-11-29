@@ -6,32 +6,105 @@
 <title>AI 行銷術｜J3M 教學資源站</title>
 <meta name="description" content="AI 行銷術教你把品牌語氣寫成文案 Skill、批量產出圖卡、用 Agent 串接排程工具上稿，再接上 LINE 做分眾觸達。適合一人行銷與中小企業品牌經營者。">
 <link rel="canonical" href="https://j3mmarketing.github.io/training/topic/marketing/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <link rel="stylesheet" href="../../assets/j3m.css">
+<script src="../../assets/j3m.js"></script>
 <style>
-.mat-link{display:grid;gap:6px;margin-top:16px;padding:22px 24px;border-radius:18px;border:1px solid var(--glass-line);background:var(--glass-strong);transition:border-color .2s,transform .2s cubic-bezier(.16,1,.3,1)}
-.mat-link:hover{border-color:var(--gold);transform:translateY(-2px)}
-.mat-link strong{font-size:20px;line-height:1.4}
-.mat-link span{color:var(--ink-2)}
-.mat-link .go{color:var(--gold-text);font-weight:700}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.crumbs a,.crumbs span{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.crumbs a:hover{border-color:var(--gold);color:var(--ink)}
+.crumbs .here{color:var(--gold-text);font-weight:700}
+@media (max-width:900px){.crumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--pad-r));padding-right:var(--pad-r)}.crumbs::-webkit-scrollbar{display:none}.crumbs a,.crumbs span{white-space:nowrap;flex:none}}
+.topic-bar{display:block;width:64px;height:6px;border-radius:3px;background:var(--cc);margin:20px 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.outline{margin-top:22px;padding:18px 20px;border-radius:18px;max-width:520px}
+.outline ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.outline li{display:flex;gap:10px;color:var(--ink-2);font-size:15px}
+.outline li b{color:var(--gold-text)}
+/* 教材卡 */
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.mat{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.mat .cover{position:relative;height:150px;padding:18px 20px;color:#fff;display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--glass-line)}
+.mat .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.35));pointer-events:none}
+.mat .kind,.mat .newtag{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700}
+.mat .kind{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22)}
+.mat .newtag{background:var(--gold);color:#14171C;font-family:var(--f-mono)}
+.mat .no{position:absolute;right:18px;bottom:6px;z-index:1;font-family:var(--f-mono);font-weight:700;font-size:72px;line-height:1;opacity:.9;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mat .body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;flex:1}
+.mat h3{margin:0;font-size:22px;font-weight:900;line-height:1.35}
+.mat .sub{margin:0;color:var(--gold-text);font-weight:700;font-size:15px}
+.mat .desc{margin:0;color:var(--ink-2);font-size:15px;flex:1}
+.mat .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.mat .tags li{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--glass-line);color:var(--muted)}
+.mat .go{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:8px;padding:0 16px;border-radius:12px;background:var(--glass-line);font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.mat:hover .go{background:var(--gold);color:#14171C}
+/* 其他主題 */
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.other{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px}
+.other .pill{width:40px;height:40px;font-size:14px;flex:none}
+.other b{flex:1;font-size:16px}
+.course-list span{white-space:normal}
+.other span.arr{color:var(--gold-text)}
+.mini-invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,40px);border-radius:24px;background:linear-gradient(135deg,rgba(245,184,0,.16),transparent 55%),var(--glass)}
+.mini-invite h2{margin:6px 0 6px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.3}
+.mini-invite p{margin:0;color:var(--ink-2)}
+@media (max-width:520px){.mats{grid-template-columns:1fr}}
+.extra-link{margin:14px 0 0;font-weight:700}
+.extra-link a{color:var(--gold-text);text-decoration:underline;text-decoration-thickness:1px}
 </style>
+<!-- schema:course -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "J3M AI 行銷術",
-  "description": "AI 行銷術教你把品牌語氣寫成文案 Skill、批量產出圖卡、用 Agent 串接排程工具上稿，再接上 LINE 做分眾觸達。適合一人行銷與中小企業品牌經營者。",
-  "url": "https://j3mmarketing.github.io/training/topic/marketing/",
-  "inLanguage": "zh-Hant",
-  "provider": {
-    "@type": "Organization",
-    "name": "J3M 教學資源站",
-    "url": "https://j3mmarketing.github.io/training/"
-  },
-  "creator": {
-    "@type": "Person",
-    "name": "江惠君",
-    "url": "https://j3mmarketing.github.io/training/aboutme/"
-  }
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": "https://j3mmarketing.github.io/training/topic/marketing/#course",
+      "name": "J3M AI 行銷術：主題式 AI 教學",
+      "description": "AI 行銷術教你把品牌語氣寫成文案 Skill、批量產出圖卡、用 Agent 串接排程工具上稿，再接上 LINE 做分眾觸達。適合一人行銷與中小企業品牌經營者。",
+      "url": "https://j3mmarketing.github.io/training/topic/marketing/",
+      "inLanguage": "zh-Hant",
+      "provider": {
+        "@id": "https://j3mmarketing.github.io/training/#org"
+      },
+      "creator": {
+        "@type": "Person",
+        "@id": "https://j3mmarketing.github.io/training/#person",
+        "name": "江惠君",
+        "url": "https://j3mmarketing.github.io/training/aboutme/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "J3M 教學資源站",
+          "item": "https://j3mmarketing.github.io/training/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "教學主題",
+          "item": "https://j3mmarketing.github.io/training/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 行銷術",
+          "item": "https://j3mmarketing.github.io/training/topic/marketing/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://j3mmarketing.github.io/training/#org",
+      "name": "J3M 教學資源站",
+      "url": "https://j3mmarketing.github.io/training/"
+    }
+  ]
 }
 </script>
 <!-- schema:faq -->
@@ -68,32 +141,98 @@
 }
 </script>
 </head>
-<body>
-<main class="wrap sec">
-  <p><a href="../../">← 回教學資源站</a></p>
-  <h1>AI 行銷術</h1>
-  <p class="lead">AI 行銷術教你把品牌語氣寫成文案 Skill、批量產出圖卡、用 Agent 串接排程工具上稿，再接上 LINE 做分眾觸達。適合一人行銷與中小企業品牌經營者。</p>
-  <div class="glass outline"><span class="label">本節大綱</span><ol>
-        <li><b>➊</b><span>專屬文案技能設計：把你的品牌立場、寫法規則與產品重點寫進 Skill，讓 AI 一次產出像你說的話的文案</span></li>
-        <li><b>➋</b><span>AI 圖卡量產：配合文案結構批量生成風格一致的社群圖卡，不用每篇重頭排版</span></li>
-        <li><b>➌</b><span>跨平台自動排程：用 Agent 串接排程工具（如 Buffer），示範一週社群內容的排程上稿</span></li>
-        <li><b>➍</b><span>自媒體生產線與 LINE 精準行銷：串起從寫文到發布的日常工作流，並依受眾標籤在 LINE 分眾推播</span></li>
-  </ol></div>
-  <section id="materials">
-    <h2>補充教材</h2>
-    <a class="mat-link" href="https://eicp.io/s/tX8ujA/" target="_blank" rel="noopener">
-      <strong>AI 數位行銷互動實戰基地</strong>
-      <span>7 章互動教材：文案 Skill 與 FM4 框架、去 AI 味寫法、圖卡量產、30 秒短影音字幕、AI Agent 串接 Buffer 排程、LINE 官方帳號留客，以及 12 個月招生內容行事曆，最後附一鍵複製的工具庫。</span>
-      <span class="go">開啟教材 ↗</span>
-    </a>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="i-th" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+</svg>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div>
+<div class="tip" id="tip" role="presentation"></div>
+
+<div class="page" style="--cc:#8A3B2E">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="mk">J3M</span><span>教學資源站</span></a>
+    <nav aria-label="主要導覽">
+      <a class="navlink hide-m" href="../../#topics">單元課程</a>
+      <a class="navlink hide-m" href="../../#courses">課程總覽</a>
+      <a class="navlink hide-m" href="../../#materials">AI 教材</a>
+      <a class="navlink hide-m" href="../../topic/knowledge/">AI 小知識</a>
+      <a class="navlink hide-m" href="../../aboutme/">關於 J3M</a>
+      <a class="book" href="../../#invite">授課邀約</a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="切換深色／淺色模式"><svg class="ico" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="主題切換"><a href="../../">教學資源站</a><a href="../basic/">01 AI 基礎</a><a href="../workplace/">02 AI 職場應用</a><a href="../slides/">03 AI 簡報術</a><a href="../line/">04 LINE AI 應用與後台系統</a><span class="here" aria-current="page">05 AI 行銷術</span><a href="../video/">06 AI 影音</a><a href="../vibe/">07 Vibe Coding 與 3D 互動設計</a></nav>
+        <h1>AI 行銷術<i>．</i></h1>
+        <span class="topic-bar" aria-hidden="true"></span>
+        <p class="lead">AI 行銷術教你把品牌語氣寫成文案 Skill、批量產出圖卡、用 Agent 串接排程工具上稿，再接上 LINE 做分眾觸達。適合一人行銷與中小企業品牌經營者。</p>
+        <div class="byline"><span class="seal" aria-hidden="true">J3M</span><span><b>江惠君｜J3M 數學行銷人</b><small>主題 05 · 1 份教材 · 2 堂課</small></span></div>
+        <div class="glass outline"><span class="label">本節大綱</span><ol><li><b>➊</b><span>專屬文案技能設計：把你的品牌立場、寫法規則與產品重點寫進 Skill，讓 AI 一次產出像你說的話的文案</span></li><li><b>➋</b><span>AI 圖卡量產：配合文案結構批量生成風格一致的社群圖卡，不用每篇重頭排版</span></li><li><b>➌</b><span>跨平台自動排程：用 Agent 串接排程工具（如 Buffer），實作完成一週的社群內容自動上稿</span></li><li><b>➍</b><span>自媒體生產線與 LINE 精準行銷：串起從寫文到發布的日常工作流，並依受眾標籤在 LINE 分眾推播</span></li></ol></div>
+        <div class="cta-row">
+          <a class="book lg" href="#materials">看 1 份教材 <span aria-hidden="true">↓</span></a>
+          <a class="ghost" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E8%A1%8C%E9%8A%B7%E8%A1%93">邀請這堂課</a>
+          <a class="ghost" href="https://line.me/R/ti/p/@621wbdum" target="_blank" rel="noopener">加入 LINE@ 聯繫</a>
+        </div>
+      </div>
+    </div>
+    <div class="hint" aria-hidden="true"><b></b>滑過抽出 · 拖曳翻卡 · 點擊開啟</div>
   </section>
-  <section id="courses">
-    <h2>收錄課程</h2>
+
+  <section class="wrap sec" id="materials">
+    <div class="sec-head reveal">
+      <div><h2>1 份教材</h2></div>
+      <p>點卡片直接開啟。滑過卡片時，背景對應的 3D 卡會抽出來。</p>
+    </div>
+    <div class="mats">
+    <a class="glass mat tilt reveal" data-tilt="5" data-stack="0" href="https://eicp.io/s/tX8ujA/" target="_blank" rel="noopener" style="transition-delay:0ms">
+      <div class="cover" style="background-color:#8a3b2e;background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 22px);background-size:auto"><span class="kind">互動教材</span><span class="newtag">NEW</span><span class="no">01</span></div>
+      <div class="body"><h3>AI 數位行銷互動實戰基地</h3><p class="sub">7 章互動教材，從文案 Skill 到 LINE 留客</p><p class="desc">分 7 章帶你走一遍：文案 Skill 與 FM4 框架、去 AI 味寫法對照、圖卡 6 大圖層與量產、30 秒短影音字幕、AI Agent 串接 Buffer 排程、LINE 官方帳號留客，最後是 12 個月招生內容行事曆，附一鍵複製的工具庫。</p>
+      <ul class="tags"><li>文案 Skill</li><li>圖卡量產</li><li>Buffer 排程</li><li>LINE 官方帳號</li></ul>
+      <span class="go"><span>開啟教材</span><span aria-hidden="true">↗</span></span></div>
+    </a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="courses">
+    <div class="sec-head reveal">
+      <div><h2>收錄課程</h2></div>
+      
+    </div>
     <ol class="course-list">
       <li><strong>AI 行銷自動化</strong><span>專屬文案技能設計、AI 圖卡量產、社群跨平台自動排程，示範一週社群內容排程</span></li>
       <li><strong>AI 自媒體自動生產線</strong><span>從寫文、配圖、剪片到排程的日常內容生產流程</span></li>
     </ol>
   </section>
+
+  <section class="wrap sec" id="others">
+    <div class="sec-head reveal">
+      <div><h2>繼續逛其他主題</h2></div>
+    </div>
+    <div class="others reveal"><a class="glass other tilt" data-tilt="6" href="../basic/"><span class="pill" style="background:#4A5568">01</span><b>AI 基礎</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../workplace/"><span class="pill" style="background:#1F3A5F">02</span><b>AI 職場應用</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../slides/"><span class="pill" style="background:#8F6A08">03</span><b>AI 簡報術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../line/"><span class="pill" style="background:#0A7A40">04</span><b>LINE AI 應用與後台系統</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../video/"><span class="pill" style="background:#2B2D42">06</span><b>AI 影音</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../vibe/"><span class="pill" style="background:#1F6F5C">07</span><b>Vibe Coding 與 3D 互動設計</b><span class="arr" aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="glass mini-invite reveal">
+      <div><h2>把「AI 行銷術」帶到你的單位。</h2><p>企業內訓、公部門研習、大專院校講座，都可以來信討論。</p></div>
+      <div class="cta-row" style="margin:0">
+        <a class="book lg" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E8%A1%8C%E9%8A%B7%E8%A1%93"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>寫信邀課</a>
+        <a class="ghost" href="../../aboutme/">看講師經歷 →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap sec" id="faq">
     <div class="sec-head">
       <div><h2>AI 行銷術常見問題</h2></div>
@@ -113,8 +252,28 @@
       </details>
     </div>
   </section>
-
-  <p><a href="../../aboutme/">關於講師 →</a></p>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>J3M 數學行銷人｜AI 工具教學與行銷自動化顧問。本站以 GitHub Pages 靜態託管，內容持續增補；手冊中的參數取自實際專案，請依自己的素材重新推導。</p>
+    <nav aria-label="站外連結">
+      <a class="navlink" href="../../">教學資源站 →</a>
+      <a class="navlink" href="../../aboutme/">關於 J3M →</a>
+      <a class="soc round" href="https://www.youtube.com/@J3M_AI" target="_blank" rel="noopener" aria-label="YouTube @J3M_AI"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+      <a class="soc round" href="https://www.threads.com/@j3m_ai" target="_blank" rel="noopener" aria-label="Threads @j3m_ai"><svg aria-hidden="true"><use href="#i-th"/></svg></a>
+      <a class="soc round" href="https://www.facebook.com/trj3m" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      <a class="soc round" href="https://www.instagram.com/j3m_ai/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <a class="soc round" href="mailto:trj3mmm@gmail.com" aria-label="寄信給 J3M"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="navlink" href="#top">回到頂部 ↑</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script type="module">
+import { mountStack } from '../../assets/j3m-stack.js';
+mountStack([{"kicker": "互動教材 · 05-01", "title": "AI 數位行銷互動實戰基地", "desc": "7 章互動教材，從文案 Skill 到 LINE 留客", "foot": "開啟教材 ↗", "color": "#8a3b2e", "motif": 4, "mark": "01", "href": "https://eicp.io/s/tX8ujA/", "ext": true, "tip": {"title": "AI 數位行銷互動實戰基地", "body": "分 7 章帶你走一遍：文案 Skill 與 FM4 框架、去 AI 味寫法對照、圖卡 6 大圖層與量產、30 秒短影音字幕、AI Agent…", "go": "開啟教材 ↗"}}, {"kicker": "本節大綱 ➊", "title": "專屬文案技能設計", "desc": "把你的品牌立場、寫法規則與產品重點寫進 Skill，讓 AI 一次產出像你說的話的文案", "foot": "往下看 ↓", "color": "#53231c", "motif": 4, "mark": "➊", "href": "#materials", "ext": false, "tip": {"title": "➊ 專屬文案技能設計", "body": "把你的品牌立場、寫法規則與產品重點寫進 Skill，讓 AI 一次產出像你說的話的文案", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➋", "title": "AI 圖卡量產", "desc": "配合文案結構批量生成風格一致的社群圖卡，不用每篇重頭排版", "foot": "往下看 ↓", "color": "#481f18", "motif": 4, "mark": "➋", "href": "#materials", "ext": false, "tip": {"title": "➋ AI 圖卡量產", "body": "配合文案結構批量生成風格一致的社群圖卡，不用每篇重頭排版", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➌", "title": "跨平台自動排程", "desc": "用 Agent 串接排程工具（如 Buffer），實作完成一週的社群內容自動上稿", "foot": "往下看 ↓", "color": "#3d1a14", "motif": 4, "mark": "➌", "href": "#materials", "ext": false, "tip": {"title": "➌ 跨平台自動排程", "body": "用 Agent 串接排程工具（如 Buffer），實作完成一週的社群內容自動上稿", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➍", "title": "自媒體生產線與 LINE 精準行銷", "desc": "串起從寫文到發布的日常工作流，並依受眾標籤在 LINE 分眾推播", "foot": "往下看 ↓", "color": "#321511", "motif": 4, "mark": "➍", "href": "#materials", "ext": false, "tip": {"title": "➍ 自媒體生產線與 LINE 精準行銷", "body": "串起從寫文到發布的日常工作流，並依受眾標籤在 LINE 分眾推播", "go": "點擊往下看 ↓"}}]);
+</script>
 </body>
 </html>
