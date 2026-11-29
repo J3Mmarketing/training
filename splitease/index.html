@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>用 Antigravity 做一個朋友都能用的分帳 App｜J3M 教學資源站</title>
+<meta name="description" content="用 Google Antigravity 開發「分帳趣 SplitEase」：12 種外幣換算台幣、最少轉帳次數結算、資料只存在自己的 Google 雲端硬碟，再部署成 Apps Script 網頁分享給朋友。附成品試玩、5 個步驟與部署踩坑清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{
+  --paper:#F5F7FA;--surface:#FFFFFF;--surface-2:#EDF0F5;--ink:#14171C;--ink-2:#3C4452;--muted:#5C6675;--line:#D8DEE7;
+  --accent:#F5B800;--accent-text:#7A5800;--topic:#0A7A40;--topic-soft:#E3F3EA;--warn:#A23B1F;--warn-soft:#FBEAE4;
+  --lift:0 1px 2px rgba(20,23,28,.05),0 10px 28px rgba(20,23,28,.08);
+  --pad:max(20px,env(safe-area-inset-left));--pad-r:max(20px,env(safe-area-inset-right));
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1116;--surface:#161A21;--surface-2:#1D222B;--ink:#E9ECF1;--ink-2:#C2C9D4;--muted:#8A94A3;--line:#2A313C;
+    --accent-text:#F5B800;--topic:#3FBF7F;--topic-soft:#12261C;--warn:#F0937A;--warn-soft:#2A1712;
+    --lift:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1116;--surface:#161A21;--surface-2:#1D222B;--ink:#E9ECF1;--ink-2:#C2C9D4;--muted:#8A94A3;--line:#2A313C;
+  --accent-text:#F5B800;--topic:#3FBF7F;--topic-soft:#12261C;--warn:#F0937A;--warn-soft:#2A1712;
+  --lift:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad-r)}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'Noto Serif TC',serif}
+
+/* 頂部列 */
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding-top:8px;text-decoration:none}
+.brand b{font-family:'JetBrains Mono',monospace;font-size:18px;border-bottom:3px solid var(--accent)}
+.brand span{font-family:'Noto Serif TC',serif;font-weight:700;font-size:16px}
+.top nav{display:flex;align-items:center;gap:6px}
+.book{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#F5B800;color:#14171C;font-weight:700;font-size:14px;text-decoration:none}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.progress{height:4px;background:var(--surface-2)}
+.progress i{display:block;height:100%;width:0;background:var(--topic);transition:width .3s ease}
+
+/* 麵包屑與首屏 */
+.crumb{display:flex;flex-wrap:wrap;gap:6px;padding:20px 0 0;margin:0;list-style:none;font-size:13px;color:var(--muted)}
+.crumb li+li::before{content:'→';margin-right:6px}
+.crumb a{display:inline-block;padding:10px 0;margin:-10px 0}
+.hero{padding:28px 0 40px;display:flex;flex-direction:column;gap:18px}
+.kicker{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--topic);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px}
+:root[data-theme="dark"] .pill{color:#0E1116}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#0E1116}}
+h1{margin:0;font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(30px,6.2vw,50px);line-height:1.25;letter-spacing:-.01em}
+h1 em{font-style:normal;box-shadow:inset 0 -.32em 0 var(--accent)}
+.lead{margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px;line-height:1.6}
+.hero p.body{margin:0;color:var(--ink-2)}
+
+/* 圖片 */
+figure{margin:20px 0 0}
+figure img{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+figure.shot img{border:2px solid var(--ink-2);border-radius:8px;box-shadow:var(--lift)}
+figcaption{display:flex;gap:8px;padding-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
+figcaption b{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--accent-text)}
+
+/* 影片與程式碼 */
+.video{margin:4px 0 0}
+.video .frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.code{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#14171C}
+.code-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:#1D222B;color:#C2C9D4;font-family:'JetBrains Mono',monospace;font-size:13px}
+.code-bar button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#F5B800;color:#14171C;font:700 14px 'Noto Sans TC',sans-serif;cursor:pointer}
+.code pre{margin:0;padding:16px;max-height:460px;overflow:auto;color:#E9ECF1;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;tab-size:2;-webkit-overflow-scrolling:touch}
+.code pre:focus-visible{outline-offset:-4px}
+
+/* 區塊 */
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 16px;font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(24px,4.6vw,30px);line-height:1.35}
+h3{margin:28px 0 10px;font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px;line-height:1.4}
+p{margin:0 0 14px}
+section p{color:var(--ink-2)}
+code{font-family:'JetBrains Mono',monospace;font-size:.88em;padding:2px 6px;border-radius:6px;background:var(--surface-2);overflow-wrap:anywhere}
+.band{background:var(--surface-2)}
+
+/* 五步驟總覽 */
+.plan{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.plan a{display:flex;flex-direction:column;gap:8px;height:100%;min-height:44px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;font-size:15px;line-height:1.6;font-weight:500;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.plan a:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--muted)}
+.plan .n{font-size:22px;line-height:1;color:var(--topic)}
+.plan li.done a{border-color:var(--topic);background:var(--topic-soft)}
+
+/* 清單 */
+ul.list,ol.steps{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
+ul.list li{position:relative;padding-left:22px}
+ul.list li::before{content:'';position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--topic)}
+ol.steps{counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding-left:32px}
+ol.steps>li::before{position:absolute;left:0;top:0;color:var(--topic);font-size:19px}
+ol.steps>li:nth-child(1)::before{content:'➊'}
+ol.steps>li:nth-child(2)::before{content:'➋'}
+ol.steps>li:nth-child(3)::before{content:'➌'}
+ol.steps>li:nth-child(4)::before{content:'➍'}
+ol.steps ul.list{margin-top:8px}
+
+/* 提醒框：三種 */
+.note{margin:16px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.note strong{display:block;font-size:13px;letter-spacing:.06em;color:var(--ink);padding-bottom:2px}
+.note p{margin:0}
+.note.tip{background:var(--topic-soft);border-color:var(--topic)}
+.note.tip strong{color:var(--topic)}
+.note.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note.warn strong{color:var(--warn)}
+
+/* 步驟 */
+.step-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px}
+.step-head h2{margin:0}
+.step-no{display:block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--topic);padding-bottom:4px}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:700;cursor:pointer;user-select:none}
+.check input{width:20px;height:20px;accent-color:var(--topic);margin:0}
+section.done .check{border-color:var(--topic);background:var(--topic-soft)}
+
+/* 規則表：寬螢幕表格，窄螢幕卡片 */
+table.rules{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px;line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rules th,.rules td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rules thead th{font-size:13px;color:var(--muted);background:var(--surface-2);font-weight:700}
+.rules tbody tr:last-child td,.rules tbody tr:last-child th{border-bottom:0}
+.rules tbody th{white-space:nowrap;font-weight:700}
+.rules td{color:var(--ink-2)}
+@media (max-width:640px){
+  table.rules,.rules tbody,.rules tr,.rules th,.rules td{display:block}
+  table.rules{border:0;background:transparent}
+  .rules thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rules tbody tr{margin-bottom:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .rules th,.rules td{padding:0;border:0}
+  .rules tbody th{font-family:'Noto Serif TC',serif;font-size:17px;padding-bottom:6px;white-space:normal}
+  .rules td::before{content:attr(data-label)'：';font-size:13px;color:var(--muted)}
+}
+
+/* 常見問題 */
+.faq-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.faq-tools input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:400 16px 'Noto Sans TC',sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font:500 14px 'Noto Sans TC',sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;cursor:pointer;font-weight:700;list-style:none;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--accent-text)}
+details[open] summary::after{content:'−'}
+details .ans{padding:0 16px 16px;color:var(--ink-2)}
+details .ans span{display:block;font-size:13px;color:var(--muted)}
+.empty{display:none;padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:15px}
+
+/* 資源 */
+.links{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;font-weight:700;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.links a:hover{transform:translateY(-2px);box-shadow:var(--lift);border-color:var(--muted)}
+.links small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.links .arr{color:var(--accent-text);font-size:18px}
+.next{margin:20px 0 0;padding:16px 18px;border-radius:12px;background:var(--ink);color:var(--paper);font-family:'Noto Serif TC',serif;font-weight:700}
+
+footer{border-top:1px solid var(--line);padding:28px 0 max(32px,env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+
+/* 步驟導覽：左側清單，一次只顯示一步 */
+main.wrap{max-width:1080px}
+main > nav, main > .hero, main > section{max-width:860px}
+.guide{padding:44px 0;border-top:1px solid var(--line)}
+.eyebrow{margin:0 0 6px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--accent-text)}
+.guide-title{margin:0 0 24px}
+.guide-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:84px}
+.side-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
+.side-head b{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:500;color:var(--ink)}
+.side-bar{height:4px;border-radius:2px;background:var(--surface-2);margin:8px 0 12px;overflow:hidden}
+.side-bar i{display:block;height:100%;width:0;background:var(--topic);transition:width .3s ease}
+.side-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.side-list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px;color:var(--ink-2)}
+.side-list a:hover{color:var(--ink)}
+.side-list a[aria-current]{color:var(--ink);font-weight:700}
+.side-list .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px}
+.side-list a[aria-current] .num{border-color:var(--topic);color:var(--topic)}
+.side-list li.done .num{background:var(--topic);border-color:var(--topic);color:var(--paper)}
+.reset{margin-top:10px;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:400 13px 'Noto Sans TC',sans-serif;text-decoration:underline;cursor:pointer}
+.panels section{padding:0;border-top:0;animation:rise .35s ease both}
+.panels section[hidden]{display:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pager button{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 15px 'Noto Sans TC',sans-serif;cursor:pointer}
+.pager .next{margin-left:auto;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-width:860px){
+  .guide-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .side{top:64px;z-index:5;background:var(--paper);margin:0 calc(var(--pad-r) * -1) 0 calc(var(--pad) * -1);padding:8px var(--pad-r) 6px var(--pad);border-bottom:1px solid var(--line)}
+  .side-bar{margin:6px 0 8px}
+  .side-list{display:flex;gap:8px;overflow-x:auto;border-top:0;padding:2px 2px 4px}
+  .side-list a{border:1px solid var(--line);border-radius:999px;padding:0 14px 0 8px;min-height:44px;white-space:nowrap;background:var(--surface)}
+  .side-list a[aria-current]{border-color:var(--topic)}
+  .reset{display:none}
+}
+
+.rise{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+</style>
+
+<!-- J3M 統一外觀層 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../assets/j3m-skin.css">
+<script src="../assets/j3m-skin.js"></script>
+
+<style id="page-extra">
+/* 分帳趣手冊：沿用 Vibe 主題的紫色，加上成品內嵌與功能格的樣式 */
+:root{--topic:#5B4B8A;--topic-soft:#EFEBF8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--topic:#A898E0;--topic-soft:#1E1A2C}}
+:root[data-theme="dark"]{--topic:#A898E0;--topic-soft:#1E1A2C}
+:root[data-theme="light"]{--topic:#5B4B8A;--topic-soft:#EFEBF8}
+figure.app .frame{position:relative;height:min(860px,82vh);min-height:620px;border-radius:12px;overflow:hidden;border:2px solid var(--ink-2);box-shadow:var(--lift);background:var(--surface)}
+figure.app iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px 0 0}
+.feat-grid div{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.feat-grid b{font-size:15px}
+.feat-grid span{font-size:14px;color:var(--ink-2)}
+.code.prompt pre code{background:transparent!important;padding:0;color:inherit;font:inherit;border:0}
+.code.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Noto Sans TC',system-ui,sans-serif;font-size:15px;line-height:1.75}
+.code pre code{background:transparent;padding:0;color:inherit}
+ol.steps>li:nth-child(5)::before{content:'➎'}
+.panels h3,#maintain h3{margin:22px 0 8px;font-size:17px}
+ol.steps .code,ol.steps table.rules{margin:10px 0}
+</style>
+</head>
+<body>
+<div class="j3m-aura" aria-hidden="true"></div>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><b>J3M</b><span>教學資源站</span></a>
+    <nav aria-label="主要導覽">
+      <a class="book" href="mailto:trj3mmm@gmail.com?subject=授課邀約">授課邀約</a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="切換深色／淺色模式">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>
+      </button>
+    </nav>
+  </div>
+  <div class="progress" role="progressbar" aria-label="步驟完成進度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="bar"><i></i></div>
+</header>
+
+<main class="wrap">
+
+  <nav aria-label="麵包屑">
+    <ol class="crumb">
+      <li><a href="../">J3M 教學資源站</a></li>
+      <li><a href="../topic/vibe/">Vibe Coding 與 3D 互動設計</a></li>
+      <li aria-current="page">分帳趣 SplitEase</li>
+    </ol>
+  </nav>
+
+  <div class="hero rise">
+    <p class="kicker"><span class="pill">07 VIBE &amp; 3D</span><span>手冊｜約 15 分鐘｜J3M 數學行銷人</span></p>
+    <h1>用 Antigravity 做一個<em>朋友都能用的分帳 App</em></h1>
+    <p class="lead">出國旅遊、聚餐、合買訂閱，記完帳直接算出誰該給誰多少錢。</p>
+    <p class="body">「分帳趣 SplitEase」是用 Google Antigravity 跟 AI Agent 對話做出來的分帳工具：支援 12 種外幣自動換算台幣，用最少的轉帳次數結清，資料只存在自己的 Google 雲端硬碟，最後部署成 Google Apps Script 網頁，朋友不用登入、不用安裝就能記帳。這份教材整理從開發、測試到上線的完整流程，以及部署時最常踩的五個坑。</p>
+  </div>
+
+  <section id="demo">
+    <h2>先玩成品：分帳趣 SplitEase</h2>
+    <p>成品直接放在下方，可以先記一筆消費，再到「誰該給誰」看結算結果。</p>
+    <figure class="app">
+      <div class="frame"><iframe src="https://script.google.com/macros/s/AKfycbzxWEyFR_165glFsD20r_0_Wx_4-WYYrAVdr34hiAUhWChGEAKdsb_FwH0lzDBXeJXO/exec" title="分帳趣 SplitEase 成品" loading="lazy" allow="clipboard-write" allowfullscreen></iframe></div>
+      <figcaption><b>成品</b><span>分帳趣 SplitEase，以 Antigravity 開發、部署在 Google Apps Script</span></figcaption>
+    </figure>
+    <div class="note warn">
+      <strong>這是共用帳本</strong>
+      <p>每個人看到的是同一份資料，你記的帳別人也看得到。</p>
+    </div>
+    <div class="feat-grid">
+      <div><b>3 種分帳場景</b><span>旅遊、吃飯、訂閱費都有範本，人數可自訂</span></div>
+      <div><b>12 種幣別</b><span>外幣消費自動換算台幣，可抓參考匯率</span></div>
+      <div><b>台幣整數分攤</b><span>用最大餘數法分到每一元，帳目永遠平衡</span></div>
+      <div><b>最少轉帳次數</b><span>自動算出誰該給誰，不用一筆一筆互轉</span></div>
+      <div><b>一鍵複製結算文字</b><span>「複製 LINE 結算文字」直接貼到群組收款</span></div>
+      <div><b>手機底部導覽列</b><span>明細、記一筆、誰該給誰、成員匯率，單手就能操作</span></div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <h2>本教材會做什麼</h2>
+    <ol class="plan">
+      <li data-step="1"><a href="#step1"><span class="n">➊</span>建立 Antigravity 專案工作區，啟用雲端硬碟外掛</a></li>
+      <li data-step="2"><a href="#step2"><span class="n">➋</span>用對話講清楚需求，拆成四個程式模組</a></li>
+      <li data-step="3"><a href="#step3"><span class="n">➌</span>讓 Agent 跑單元測試，再用桌面與手機實測</a></li>
+      <li data-step="4"><a href="#step4"><span class="n">➍</span>把資料存在自己的雲端硬碟，避免互相覆蓋</a></li>
+      <li data-step="5"><a href="#step5"><span class="n">➎</span>打包成 Apps Script 網頁，公開給朋友使用</a></li>
+    </ol>
+  </section>
+
+  <div class="guide" id="guide">
+    <p class="eyebrow">STEP BY STEP 操作步驟</p>
+    <h2 class="guide-title">5 個步驟，從一句需求到朋友都能用的 App</h2>
+    <div class="guide-grid">
+      <aside class="side" aria-label="步驟導覽">
+        <div class="side-head"><span>已完成步驟</span><b id="count">0 / 5</b></div>
+        <div class="side-bar"><i id="sideBar"></i></div>
+        <ol class="side-list">
+          <li><a href="#prepare" data-go="prepare"><span class="num">0</span><span>事前準備</span></a></li>
+          <li data-step="1"><a href="#step1" data-go="step1"><span class="num">1</span><span>專案工作區</span></a></li>
+          <li data-step="2"><a href="#step2" data-go="step2"><span class="num">2</span><span>對話開發</span></a></li>
+          <li data-step="3"><a href="#step3" data-go="step3"><span class="num">3</span><span>自動驗證</span></a></li>
+          <li data-step="4"><a href="#step4" data-go="step4"><span class="num">4</span><span>雲端資料</span></a></li>
+          <li data-step="5"><a href="#step5" data-go="step5"><span class="num">5</span><span>部署上線</span></a></li>
+        </ol>
+        <button type="button" class="reset" id="reset">清除進度</button>
+      </aside>
+      <div class="panels">
+
+  <section id="prepare">
+    <h2>事前準備</h2>
+    <p>你需要：</p>
+    <ul class="list">
+      <li>電腦版 <b>Google Antigravity</b>：以 AI Agent 為核心的開發平台，有對話畫布、檔案系統、終端機與瀏覽器測試代理</li>
+      <li>一個 Google 帳號：資料存在這個帳號的雲端硬碟，也用它部署 Apps Script</li>
+      <li>一份想清楚的需求：要分什麼帳、幾個人、有沒有外幣、最後要看到什麼結果</li>
+    </ul>
+    <div class="note tip">
+      <strong>Antigravity 在這個專案裡做了什麼</strong>
+      <p>寫程式、跑測試、開瀏覽器點按鈕檢查、建立雲端硬碟資料夾，都是 Agent 在對話裡完成的。你負責講清楚要什麼，看結果，再補一句哪裡要改。</p>
+    </div>
+  </section>
+
+  <section id="step1" data-step="1">
+    <div class="step-head">
+      <div><span class="step-no">STEP 1 / 5</span><h2>步驟一：建立專案工作區，啟用外掛</h2></div>
+      <label class="check"><input type="checkbox" data-check="1">我完成這一步了</label>
+    </div>
+    <ol class="steps">
+      <li>在左側邊欄的 <b>Projects</b> 建立一個專案資料夾，例如 <code>split-bill-app</code>。之後 Agent 寫的所有檔案都放在這裡，方便它讀寫與管理。</li>
+      <li>到 <b>Skills &amp; Customizations</b> 或 <b>Plugins</b> 啟用 <b>Google Drive Plugin</b>。這個專案靠它讓 Agent 直接在雲端硬碟建立專用資料夾與資料檔。</li>
+    </ol>
+    <div class="note tip">
+      <strong>檢查點</strong>
+      <p>專案資料夾出現在左側邊欄，外掛顯示已啟用，就可以開始對話。</p>
+    </div>
+  </section>
+
+  <section id="step2" data-step="2">
+    <div class="step-head">
+      <div><span class="step-no">STEP 2 / 5</span><h2>步驟二：用對話講清楚需求</h2></div>
+      <label class="check"><input type="checkbox" data-check="2">我完成這一步了</label>
+    </div>
+    <p>第一句話先講<b>使用場景</b>和<b>限制</b>，比一開始列一長串功能更有用。這個專案的開場是這樣說的：</p>
+    <div class="code prompt">
+      <div class="code-bar"><span>需求範例</span><button type="button" data-copy="p1">複製</button></div>
+      <pre tabindex="0"><code id="p1">幫我做一個分帳 App，支援旅遊、吃飯、訂閱費三種場景，可以自訂人數，成員要填 LINE ID 或 Email。外幣消費要自動換算成台幣，最後算出誰該給誰多少錢。我會把網址公開給朋友用，但資料只能存在我自己的 Google 雲端硬碟。</code></pre>
+    </div>
+    <h3>三個對話技巧</h3>
+    <ul class="list">
+      <li><b>輸入 <code>/</code> 叫出內建工作流</b>：功能複雜先用 <code>/plan</code> 規劃步驟，要網頁自動實測用 <code>/browser</code>，想把這次的經驗存起來用 <code>/learn</code>。</li>
+      <li><b>輸入 <code>@</code> 指定上下文</b>：直接點名某個檔案、資料夾或工具，Agent 就不會改錯地方。</li>
+      <li><b>直接貼截圖除錯</b>：遇到錯誤訊息或版面跑掉，把截圖拖進對話框。這個專案部署時貼了一張 Apps Script 報錯截圖，Agent 馬上找出是 <code>.gs</code> 檔誤貼了 HTML，以及檔名大小寫不一致。</li>
+    </ul>
+    <h3>Agent 拆出來的四個模組</h3>
+    <table class="rules">
+      <thead><tr><th>檔案</th><th>負責什麼</th></tr></thead>
+      <tbody>
+        <tr><th><code>currencies.js</code></th><td data-label="負責">12 種幣別定義、換算台幣、抓參考匯率</td></tr>
+        <tr><th><code>settlement.js</code></th><td data-label="負責">最大餘數法分攤到台幣整數，貪心演算法算出最少轉帳次數</td></tr>
+        <tr><th><code>store.js</code></th><td data-label="負責">專案範本、CSV 匯出、雲端同步</td></tr>
+        <tr><th><code>app.js</code> 等</th><td data-label="負責">畫面互動，以及桌面與手機的響應式版面</td></tr>
+      </tbody>
+    </table>
+    <div class="note tip">
+      <strong>為什麼要拆模組</strong>
+      <p>算錢的邏輯和畫面分開，之後改介面不會動到結算公式，也能單獨測試計算對不對。</p>
+    </div>
+  </section>
+
+  <section id="step3" data-step="3">
+    <div class="step-head">
+      <div><span class="step-no">STEP 3 / 5</span><h2>步驟三：讓 Agent 自動驗證</h2></div>
+      <label class="check"><input type="checkbox" data-check="3">我完成這一步了</label>
+    </div>
+    <p>分帳工具算錯一塊錢就失去信任，所以每次改完都要讓 Agent 自己驗證兩件事。</p>
+    <ol class="steps">
+      <li><b>邏輯測試</b>：讓 Agent 在終端機跑單元測試，檢查匯率換算、最大餘數分攤、最少轉帳次數。重點是每一筆分完加總要剛好等於原金額，帳目永遠平衡。</li>
+      <li><b>跨裝置瀏覽器實測</b>：請 Agent 開瀏覽器測試代理，分別用桌面版 <code>1280×800</code> 和手機版 <code>390×844</code> 實際點按鈕、填表單，檢查 Console 有沒有錯誤，並確認手機畫面不會左右超出螢幕。</li>
+    </ol>
+    <h3>手機版做了哪些調整</h3>
+    <ul class="list">
+      <li>鎖定 <code>html, body { max-width: 100%; overflow-x: hidden; }</code>，避免手機瀏覽器自動縮小或出現橫向捲動</li>
+      <li>加上手機底部固定導覽列：明細、＋ 記一筆、誰該給誰、成員匯率</li>
+      <li>桌面版加一顆「手機版預覽」按鈕，在電腦上就能看手機畫面</li>
+    </ul>
+  </section>
+
+  <section id="step4" data-step="4">
+    <div class="step-head">
+      <div><span class="step-no">STEP 4 / 5</span><h2>步驟四：資料只存在自己的雲端硬碟</h2></div>
+      <label class="check"><input type="checkbox" data-check="4">我完成這一步了</label>
+    </div>
+    <p>網址公開給朋友，資料卻不能外流。這個專案的做法是三層：</p>
+    <ol class="steps">
+      <li><b>私有資料檔</b>：在自己的 Google 雲端硬碟建立專用資料夾 <code>SplitEase</code>，裡面放一個 <code>splitease-data.json</code>，權限維持不公開。</li>
+      <li><b>不存在瀏覽器</b>：前端停用並清除 <code>localStorage</code>，不管用手機還是電腦打開，讀寫的都是雲端同一份資料。</li>
+      <li><b>排隊寫入</b>：Apps Script 後端用 <code>LockService.getScriptLock()</code> 讓寫入排隊，再搭配 <code>revision</code> 版本號檢查，兩個人同時記帳也不會互相覆蓋。</li>
+    </ol>
+    <div class="note tip">
+      <strong>白話說</strong>
+      <p>朋友是透過你的 Apps Script 間接讀寫檔案，看不到檔案本身，也拿不到任何憑證。</p>
+    </div>
+  </section>
+
+  <section id="step5" data-step="5">
+    <div class="step-head">
+      <div><span class="step-no">STEP 5 / 5</span><h2>步驟五：打包成 Apps Script 網頁，公開分享</h2></div>
+      <label class="check"><input type="checkbox" data-check="5">我完成這一步了</label>
+    </div>
+    <ol class="steps">
+      <li><b>合併成單一檔案</b>：Apps Script 讀不到外部的 CSS 和 JS 檔，要先把 <code>index.html</code>、<code>styles.css</code> 和 <code>src/*.js</code> 合併成一個 <code>gas/Index.html</code>。
+        <div class="code">
+          <div class="code-bar"><span>終端機</span><button type="button" data-copy="c1">複製</button></div>
+          <pre tabindex="0"><code id="c1">python3 scripts/build_gas.py
+pbcopy &lt; gas/Index.html</code></pre>
+        </div>
+        第二行會把合併後的內容複製到剪貼簿，接著貼進 Apps Script 的 HTML 檔。</li>
+      <li><b>寫好 <code>doGet</code></b>：檔名要和程式裡寫的完全一致，大小寫也算。想讓網頁可以嵌在其他網站裡，記得加最後一行。
+        <div class="code">
+          <div class="code-bar"><span>Code.gs</span><button type="button" data-copy="c2">複製</button></div>
+          <pre tabindex="0"><code id="c2">function doGet() {
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('分帳趣 SplitEase')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}</code></pre>
+        </div></li>
+      <li><b>部署成網頁應用程式</b>，權限這樣選：
+        <table class="rules">
+          <thead><tr><th>設定</th><th>選擇</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><th>執行身分</th><td data-label="選擇">我（擁有者帳號）</td><td data-label="原因">由 Google 伺服器代為讀寫私有檔案，網頁上不會出現任何憑證</td></tr>
+            <tr><th>誰可以存取</th><td data-label="選擇">所有人</td><td data-label="原因">朋友不用登入 Google，也不用開雲端硬碟共用，就能直接記帳</td></tr>
+          </tbody>
+        </table></li>
+      <li><b>之後更新程式</b>：點「部署」→「管理部署作業」→ 鉛筆「編輯」→ 版本選「建立新版本」→「部署」。這樣分享出去的網址不會變。</li>
+    </ol>
+    <div class="note warn">
+      <strong>注意：不要每次都按「新增部署作業」</strong>
+      <p>新增部署作業會產生一條新網址，朋友手上的舊網址就停在舊版本了。</p>
+    </div>
+  </section>
+
+      </div>
+    </div>
+  </div>
+
+  <section id="maintain">
+    <h2>上線之後：維護與升級</h2>
+    <h3>日常更新與備份</h3>
+    <ul class="list">
+      <li><b>更新介面</b>：改 <code>index.html</code>、<code>styles.css</code> 或 <code>src/*.js</code> → 執行合併指令 → 貼回 Apps Script → 用「建立新版本」發布</li>
+      <li><b>雙重備份</b>：資料雖然在雲端硬碟，重要旅行或大筆結算後，還是建議按左下角「匯出備份」留一份 JSON 或 CSV</li>
+      <li><b>加一組共用密碼</b>：現在是「有網址就能讀寫」，如果要分享到比較公開的群組，建議加上 PIN 驗證，避免陌生人或爬蟲改到帳目</li>
+    </ul>
+    <h3>人變多之後的三條升級路線</h3>
+    <table class="rules">
+      <thead><tr><th>路線</th><th>架構</th><th>適合誰</th></tr></thead>
+      <tbody>
+        <tr><th>A｜最推薦</th><td data-label="架構">Cloudflare Pages 或 GitHub Pages 放前端，Apps Script 只當 API</td><td data-label="適合">想要乾淨的自訂網址、拿掉 Apps Script 頂部提醒條、載入更快</td></tr>
+        <tr><th>B｜即時同步</th><td data-label="架構">Cloudflare Pages 或 Vercel，搭配 Firebase Firestore 或 Supabase</td><td data-label="適合">10 人以上同時記帳，朋友一送出你的畫面就跳出新消費</td></tr>
+        <tr><th>C｜試算表帳本</th><td data-label="架構">資料改寫進 Google 試算表，每筆消費一列</td><td data-label="適合">想自己打開試算表做樞紐分析或年度統計</td></tr>
+      </tbody>
+    </table>
+    <h3>為什麼不能上架 App Store 或 Google Play</h3>
+    <p>這個 App 的定位是自己和熟識的朋友之間使用，手機上可以用 Safari 或 Chrome「加入主畫面」當成桌面捷徑。它過不了商店審查，原因有三個：</p>
+    <ol class="steps">
+      <li>它是放在 Google 上的網頁服務，沒有 iOS 或 Android 的原生安裝檔與開發者簽章。</li>
+      <li>只把網頁包一層殼送審，會因為缺少原生功能與離線體驗被退件（例如 Apple 審查指南 4.2 條）。</li>
+      <li>所有人共用同一份資料，沒有會員登入、資料隔離和刪除帳號功能，不符合商店的隱私規範。</li>
+    </ol>
+    <p>真的要上架，前端要改用 React Native、Flutter、Swift 或 Kotlin，後端換成 Firebase 或 Supabase 這類有會員系統的服務，再透過 Apple Developer 和 Google Play Console 送審。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常見問題</h2>
+    <div class="faq-tools">
+      <label for="faqQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜尋常見問題</label>
+      <input id="faqQ" type="search" placeholder="搜尋現象，例如 白畫面、大小寫、網址">
+      <div class="chips" role="group" aria-label="依類型篩選">
+        <button type="button" data-tag="all" aria-pressed="true">全部</button>
+        <button type="button" data-tag="deploy" aria-pressed="false">部署</button>
+        <button type="button" data-tag="use" aria-pressed="false">使用</button>
+      </div>
+    </div>
+    <details data-tags="deploy">
+      <summary>打開是白畫面，沒有樣式，按鈕也沒反應</summary>
+      <div class="ans"><span>處理方式</span>貼進 Apps Script 的是本機開發版的 index.html，它找不到外部的 CSS 和 JS。請改貼執行 build_gas.py 合併後的 gas/Index.html</div>
+    </details>
+    <details data-tags="deploy">
+      <summary>出現找不到 HTML 檔案的錯誤</summary>
+      <div class="ans"><span>處理方式</span>Apps Script 分大小寫。左側檔案叫 index.html，Code.gs 就要寫 createHtmlOutputFromFile('index')，兩邊要完全一致</div>
+    </details>
+    <details data-tags="deploy">
+      <summary>畫面出來了，但部分按鈕點了沒反應</summary>
+      <div class="ans"><span>處理方式</span>把合併後的 script 放在 &lt;/body&gt; 前，程式進入點先檢查 document.readyState 是否為 loading，再綁定按鈕事件</div>
+    </details>
+    <details data-tags="deploy">
+      <summary>更新程式之後，分享出去的網址變了</summary>
+      <div class="ans"><span>處理方式</span>不要按「新增部署作業」。改用「管理部署作業」→ 編輯 → 版本選「建立新版本」，網址就會維持不變</div>
+    </details>
+    <details data-tags="use">
+      <summary>朋友打開要求登入 Google</summary>
+      <div class="ans"><span>處理方式</span>部署設定的「誰可以存取」要選「所有人」，執行身分選「我」</div>
+    </details>
+    <details data-tags="use">
+      <summary>擔心陌生人亂改帳目</summary>
+      <div class="ans"><span>處理方式</span>網址只分享給熟識的朋友；要公開到較大的群組前，先加上共用密碼（PIN）驗證</div>
+    </details>
+    <details data-tags="use">
+      <summary>能不能做成手機 App</summary>
+      <div class="ans"><span>處理方式</span>可以在 Safari 或 Chrome 用「加入主畫面」當捷徑；要上架商店，需要改寫成原生 App 並加上會員系統</div>
+    </details>
+    <p class="empty" id="faqEmpty">沒有符合的問題，換個關鍵字試試。</p>
+  </section>
+
+  <section id="related">
+    <h2>同主題延伸</h2>
+    <ul class="links">
+      <li><a href="../finance-planner/"><span>目標理財規劃器<small>同樣用 AI 開發的複利試算工具</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="../form-craft/"><span>表單元件圖鑑<small>42 種表單元件，可直接試用並複製提示詞</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="../topic/vibe/"><span>Vibe Coding 與 3D 互動設計主題頁<small>本主題的所有教材</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+
+  <section id="links">
+    <h2>資源連結</h2>
+    <ul class="links">
+      <li><a href="https://antigravity.google/" target="_blank" rel="noopener"><span>Google Antigravity<small>步驟一到三：專案工作區、對話開發、自動驗證</small></span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://script.google.com/" target="_blank" rel="noopener"><span>Google Apps Script<small>步驟五：貼上程式、部署網頁應用程式</small></span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://drive.google.com/" target="_blank" rel="noopener"><span>Google 雲端硬碟<small>步驟四：存放私有資料檔</small></span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.youtube.com/@J3M_AI" target="_blank" rel="noopener"><span>J3M 頻道<small>YouTube @J3M_AI</small></span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="../"><span>J3M 教學資源站<small>回首頁看其他主題教材</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>J3M｜數學行銷人</span>
+    <span><a href="../">回教學資源站 →</a>　<a href="mailto:trj3mmm@gmail.com">trj3mmm@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  // 深淺色：預設跟隨系統，按鈕可覆寫
+  var saved = load('j3m-theme');
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var now = root.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = now === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    save('j3m-theme', next);
+  });
+
+  // 步驟勾選：進度只存在這台裝置的瀏覽器
+  var KEY = 'j3m-splitease-steps';
+  var done = {};
+  try { done = JSON.parse(load(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  var boxes = document.querySelectorAll('input[data-check]');
+  var bar = document.getElementById('bar');
+  function paint() {
+    var count = 0;
+    boxes.forEach(function (box) {
+      var n = box.getAttribute('data-check');
+      var on = !!done[n];
+      box.checked = on;
+      if (on) count++;
+      document.querySelector('section[data-step="' + n + '"]').classList.toggle('done', on);
+      document.querySelector('.plan li[data-step="' + n + '"]').classList.toggle('done', on);
+      document.querySelector('.side-list li[data-step="' + n + '"]').classList.toggle('done', on);
+    });
+    bar.setAttribute('aria-valuenow', count);
+    bar.firstElementChild.style.width = (count / boxes.length * 100) + '%';
+    document.getElementById('count').textContent = count + ' / ' + boxes.length;
+    document.getElementById('sideBar').style.width = (count / boxes.length * 100) + '%';
+  }
+  boxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      done[box.getAttribute('data-check')] = box.checked;
+      save(KEY, JSON.stringify(done));
+      paint();
+    });
+  });
+  paint();
+
+  // 複製指令（每個 data-copy 按鈕複製對應的 code）
+  document.querySelectorAll('[data-copy]').forEach(function (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var label = copyBtn.textContent;
+      var text = document.getElementById(copyBtn.getAttribute('data-copy')).textContent;
+      function ok() { copyBtn.textContent = '已複製'; setTimeout(function () { copyBtn.textContent = label; }, 2000); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) { copyBtn.textContent = '請手動選取複製'; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+      else fallback();
+    });
+  });
+
+  // 步驟導覽：一次只顯示一步
+  var guide = document.getElementById('guide');
+  var panels = [].slice.call(guide.querySelectorAll('.panels > section'));
+  var navs = [].slice.call(guide.querySelectorAll('.side-list a'));
+  var ids = panels.map(function (p) { return p.id; });
+  function show(id, scroll) {
+    if (ids.indexOf(id) < 0) return;
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    navs.forEach(function (a) {
+      if (a.getAttribute('data-go') === id) {
+        a.setAttribute('aria-current', 'step');
+        if (a.scrollIntoView && window.matchMedia('(max-width: 860px)').matches) {
+          a.parentNode.parentNode.scrollLeft = a.offsetLeft - 60;
+        }
+      } else a.removeAttribute('aria-current');
+    });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (scroll) guide.scrollIntoView();
+  }
+  panels.forEach(function (p, i) {
+    var pager = document.createElement('div');
+    pager.className = 'pager';
+    if (i > 0) {
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = '← 上一步';
+      prev.addEventListener('click', function () { show(ids[i - 1], true); });
+      pager.appendChild(prev);
+    }
+    if (i < panels.length - 1) {
+      var next = document.createElement('button');
+      next.type = 'button'; next.className = 'next'; next.textContent = '下一步 →';
+      next.addEventListener('click', function () { show(ids[i + 1], true); });
+      pager.appendChild(next);
+    }
+    p.appendChild(pager);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) >= 0) {
+      e.preventDefault(); show(id, true);
+    }
+  });
+  var start = (location.hash || '').slice(1);
+  show(ids.indexOf(start) >= 0 ? start : ids[0], ids.indexOf(start) >= 0);
+  document.getElementById('reset').addEventListener('click', function () {
+    done = {}; save(KEY, '{}'); paint(); show(ids[0], true);
+  });
+
+  // 常見問題：搜尋與篩選
+  var q = document.getElementById('faqQ');
+  var chips = document.querySelectorAll('.chips button');
+  var items = document.querySelectorAll('#faq details');
+  var empty = document.getElementById('faqEmpty');
+  var tag = 'all';
+  function filter() {
+    var word = q.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (d) {
+      var okTag = tag === 'all' || d.getAttribute('data-tags') === tag;
+      var okWord = !word || d.textContent.toLowerCase().indexOf(word) >= 0;
+      var show = okTag && okWord;
+      d.hidden = !show;
+      if (show) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', filter);
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      tag = c.getAttribute('data-tag');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      filter();
+    });
+  });
+})();
+</script>
+
+<footer class="j3m-foot">
+  <div class="j3m-in">
+    <b>J3M 教學資源站</b>
+    <a href="../topic/vibe/">← 回到「Vibe Coding 與 3D 互動設計」主題頁</a>
+    <a href="../">教學資源站首頁</a>
+    <a href="../aboutme/">關於 J3M</a>
+    <span class="j3m-sp" style="flex:1"></span>
+    <a class="j3m-book" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84">寫信邀課</a>
+  </div>
+</footer>
+<!-- 放在最後，確保蓋過教材頁原本的色票（有些頁面把樣式寫在 body 裡） -->
+<style id="j3m-tokens">
+:root{--paper:#F2EFE7;--surface:#FFFFFF;--ink:#14171C;--muted:#5C6675;--line:#DDD7CA;--surface-2:#E9E5DB;--ink-2:#3C4452;--accent-text:#7A5800;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0A0C10;--surface:#14171E;--ink:#EEF0F4;--muted:#8A93A2;--line:#262B35;--surface-2:#1B1F28;--ink-2:#C3C9D3;--accent-text:#F5B800;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0A0C10;--surface:#14171E;--ink:#EEF0F4;--muted:#8A93A2;--line:#262B35;--surface-2:#1B1F28;--ink-2:#C3C9D3;--accent-text:#F5B800;color-scheme:dark}
+:root[data-theme="light"]{--paper:#F2EFE7;--surface:#FFFFFF;--ink:#14171C;--muted:#5C6675;--line:#DDD7CA;--surface-2:#E9E5DB;--ink-2:#3C4452;--accent-text:#7A5800;color-scheme:light}
+</style>
+</body>
+</html>
