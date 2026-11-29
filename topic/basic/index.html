@@ -6,25 +6,105 @@
 <title>AI 基礎｜J3M 教學資源站</title>
 <meta name="description" content="AI 基礎是四門先修課，帶你用 Gemini Notebook、Google 與 Gemini 整理資料、熟悉 Claude 的新版介面，並把常用工作封裝成可重複呼叫的 Skill。學完後，後面的自動化與多工具課程會更容易上手。">
 <link rel="canonical" href="https://j3mmarketing.github.io/training/topic/basic/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <link rel="stylesheet" href="../../assets/j3m.css">
+<script src="../../assets/j3m.js"></script>
+<style>
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.crumbs a,.crumbs span{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+.crumbs a:hover{border-color:var(--gold);color:var(--ink)}
+.crumbs .here{color:var(--gold-text);font-weight:700}
+@media (max-width:900px){.crumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--pad-r));padding-right:var(--pad-r)}.crumbs::-webkit-scrollbar{display:none}.crumbs a,.crumbs span{white-space:nowrap;flex:none}}
+.topic-bar{display:block;width:64px;height:6px;border-radius:3px;background:var(--cc);margin:20px 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.outline{margin-top:22px;padding:18px 20px;border-radius:18px;max-width:520px}
+.outline ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.outline li{display:flex;gap:10px;color:var(--ink-2);font-size:15px}
+.outline li b{color:var(--gold-text)}
+/* 教材卡 */
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.mat{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.mat .cover{position:relative;height:150px;padding:18px 20px;color:#fff;display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--glass-line)}
+.mat .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.35));pointer-events:none}
+.mat .kind,.mat .newtag{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700}
+.mat .kind{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22)}
+.mat .newtag{background:var(--gold);color:#14171C;font-family:var(--f-mono)}
+.mat .no{position:absolute;right:18px;bottom:6px;z-index:1;font-family:var(--f-mono);font-weight:700;font-size:72px;line-height:1;opacity:.9;text-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mat .body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;flex:1}
+.mat h3{margin:0;font-size:22px;font-weight:900;line-height:1.35}
+.mat .sub{margin:0;color:var(--gold-text);font-weight:700;font-size:15px}
+.mat .desc{margin:0;color:var(--ink-2);font-size:15px;flex:1}
+.mat .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.mat .tags li{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--glass-line);color:var(--muted)}
+.mat .go{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:8px;padding:0 16px;border-radius:12px;background:var(--glass-line);font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.mat:hover .go{background:var(--gold);color:#14171C}
+/* 其他主題 */
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.other{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px}
+.other .pill{width:40px;height:40px;font-size:14px;flex:none}
+.other b{flex:1;font-size:16px}
+.course-list span{white-space:normal}
+.other span.arr{color:var(--gold-text)}
+.mini-invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,40px);border-radius:24px;background:linear-gradient(135deg,rgba(245,184,0,.16),transparent 55%),var(--glass)}
+.mini-invite h2{margin:6px 0 6px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.3}
+.mini-invite p{margin:0;color:var(--ink-2)}
+@media (max-width:520px){.mats{grid-template-columns:1fr}}
+.extra-link{margin:14px 0 0;font-weight:700}
+.extra-link a{color:var(--gold-text);text-decoration:underline;text-decoration-thickness:1px}
+</style>
+<!-- schema:course -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "J3M AI 基礎",
-  "description": "AI 基礎是四門先修課，帶你用 Gemini Notebook、Google 與 Gemini 整理資料、熟悉 Claude 的新版介面，並把常用工作封裝成可重複呼叫的 Skill。學完後，後面的自動化與多工具課程會更容易上手。",
-  "url": "https://j3mmarketing.github.io/training/topic/basic/",
-  "inLanguage": "zh-Hant",
-  "provider": {
-    "@type": "Organization",
-    "name": "J3M 教學資源站",
-    "url": "https://j3mmarketing.github.io/training/"
-  },
-  "creator": {
-    "@type": "Person",
-    "name": "江惠君",
-    "url": "https://j3mmarketing.github.io/training/aboutme/"
-  }
+  "@graph": [
+    {
+      "@type": "Course",
+      "@id": "https://j3mmarketing.github.io/training/topic/basic/#course",
+      "name": "J3M AI 基礎：主題式 AI 教學",
+      "description": "AI 基礎是四門先修課，帶你用 Gemini Notebook、Google 與 Gemini 整理資料、熟悉 Claude 的新版介面，並把常用工作封裝成可重複呼叫的 Skill。學完後，後面的自動化與多工具課程會更容易上手。",
+      "url": "https://j3mmarketing.github.io/training/topic/basic/",
+      "inLanguage": "zh-Hant",
+      "provider": {
+        "@id": "https://j3mmarketing.github.io/training/#org"
+      },
+      "creator": {
+        "@type": "Person",
+        "@id": "https://j3mmarketing.github.io/training/#person",
+        "name": "江惠君",
+        "url": "https://j3mmarketing.github.io/training/aboutme/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "J3M 教學資源站",
+          "item": "https://j3mmarketing.github.io/training/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "教學主題",
+          "item": "https://j3mmarketing.github.io/training/#topics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 基礎",
+          "item": "https://j3mmarketing.github.io/training/topic/basic/"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://j3mmarketing.github.io/training/#org",
+      "name": "J3M 教學資源站",
+      "url": "https://j3mmarketing.github.io/training/"
+    }
+  ]
 }
 </script>
 <!-- schema:faq -->
@@ -69,19 +149,60 @@
 }
 </script>
 </head>
-<body>
-<main class="wrap sec">
-  <p><a href="../../">← 回教學資源站</a></p>
-  <h1>AI 基礎</h1>
-  <p class="lead">AI 基礎是四門先修課，帶你用 Gemini Notebook、Google 與 Gemini 整理資料、熟悉 Claude 的新版介面，並把常用工作封裝成可重複呼叫的 Skill。學完後，後面的自動化與多工具課程會更容易上手。</p>
-  <div class="glass outline"><span class="label">本節大綱</span><ol>
-        <li><b>➊</b><span>資料筆記助理：用 Gemini Notebook整理大量資料，直接產出心智圖、Podcast、教學影片與互動式報告</span></li>
-        <li><b>➋</b><span>Google X Gemini 整合：把 Gmail、日曆、Tasks 串起來，讓數位助理幫你收斂信件與行程</span></li>
-        <li><b>➌</b><span>Claude 入門：認識 Cowork 與一般對話合併後的最新操作介面，分清楚純對話（省額度）、處理資料夾與連接器、產出 Design／Artifacts 成品的使用時機，並學會在限定單一資料夾範圍內安全操作</span></li>
-        <li><b>➍</b><span>AI 技能複製術：分清楚 Agent、Skill、MCP 與 Plugin 的差別，把手動跑順的工作 SOP 封裝成可重複呼叫的 Skill</span></li>
-  </ol></div>
-  <section id="courses">
-    <h2>收錄課程</h2>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="i-th" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+</svg>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div>
+<div class="tip" id="tip" role="presentation"></div>
+
+<div class="page" style="--cc:#4A5568">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="mk">J3M</span><span>教學資源站</span></a>
+    <nav aria-label="主要導覽">
+      <a class="navlink hide-m" href="../../#topics">單元課程</a>
+      <a class="navlink hide-m" href="../../#courses">課程總覽</a>
+      <a class="navlink hide-m" href="../../#materials">AI 教材</a>
+      <a class="navlink hide-m" href="../../topic/knowledge/">AI 小知識</a>
+      <a class="navlink hide-m" href="../../aboutme/">關於 J3M</a>
+      <a class="book" href="../../#invite">授課邀約</a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="切換深色／淺色模式"><svg class="ico" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="主題切換"><a href="../../">教學資源站</a><span class="here" aria-current="page">01 AI 基礎</span><a href="../workplace/">02 AI 職場應用</a><a href="../slides/">03 AI 簡報術</a><a href="../line/">04 LINE AI 應用與後台系統</a><a href="../marketing/">05 AI 行銷術</a><a href="../video/">06 AI 影音</a><a href="../vibe/">07 Vibe Coding 與 3D 互動設計</a></nav>
+        <h1>AI 基礎<i>．</i></h1>
+        <span class="topic-bar" aria-hidden="true"></span>
+        <p class="lead">AI 基礎是四門先修課，帶你用 Gemini Notebook、Google 與 Gemini 整理資料、熟悉 Claude 的新版介面，並把常用工作封裝成可重複呼叫的 Skill。學完後，後面的自動化與多工具課程會更容易上手。</p>
+        <div class="byline"><span class="seal" aria-hidden="true">J3M</span><span><b>江惠君｜J3M 數學行銷人</b><small>主題 01 · 4 堂課</small></span></div>
+        <div class="glass outline"><span class="label">本節大綱</span><ol><li><b>➊</b><span>資料筆記助理：用 Gemini Notebook整理大量資料，直接產出心智圖、Podcast、教學影片與互動式報告</span></li><li><b>➋</b><span>Google X Gemini 整合：把 Gmail、日曆、Tasks 串起來，讓數位助理幫你收斂信件與行程</span></li><li><b>➌</b><span>Claude 入門：認識 Cowork 與一般對話合併後的最新操作介面，分清楚純對話（省額度）、處理資料夾與連接器、產出 Design／Artifacts 成品的使用時機，並學會在限定單一資料夾範圍內安全操作</span></li><li><b>➍</b><span>AI 技能複製術：分清楚 Agent、Skill、MCP 與 Plugin 的差別，把手動跑順的工作 SOP 封裝成可重複呼叫的 Skill</span></li></ol></div>
+        <div class="cta-row">
+          <a class="book lg" href="#courses">看 4 堂課 <span aria-hidden="true">↓</span></a>
+          <a class="ghost" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E5%9F%BA%E7%A4%8E">邀請這堂課</a>
+          <a class="ghost" href="https://line.me/R/ti/p/@621wbdum" target="_blank" rel="noopener">加入 LINE@ 聯繫</a>
+        </div>
+      </div>
+    </div>
+    <div class="hint" aria-hidden="true"><b></b>滑過抽出 · 拖曳翻卡 · 點擊開啟</div>
+  </section>
+
+  <section class="wrap sec" id="courses">
+    <div class="sec-head reveal">
+      <div><h2>收錄課程</h2></div>
+      <p>每堂課都能單獨開課，也能依單位需求組合。</p>
+    </div>
     <ol class="course-list">
       <li><strong>資料筆記助理：Gemini Notebook ＋ Gemini 串聯</strong><span>資訊彙整與解析、心智圖、Podcast、教學影片、互動式報告與資訊圖表</span></li>
       <li><strong>Google X Gemini 整合術</strong><span>Gmail、日曆、Tasks 跨平台串接，建立個人數位助理</span></li>
@@ -89,6 +210,24 @@
       <li><strong>AI 技能複製術</strong><span>Agent 與 Skill 的關係、Skill／MCP／Plugin 白話對照，動手封裝個人 Skill 技能庫</span></li>
     </ol>
   </section>
+
+  <section class="wrap sec" id="others">
+    <div class="sec-head reveal">
+      <div><h2>繼續逛其他主題</h2></div>
+    </div>
+    <div class="others reveal"><a class="glass other tilt" data-tilt="6" href="../workplace/"><span class="pill" style="background:#1F3A5F">02</span><b>AI 職場應用</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../slides/"><span class="pill" style="background:#8F6A08">03</span><b>AI 簡報術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../line/"><span class="pill" style="background:#0A7A40">04</span><b>LINE AI 應用與後台系統</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../marketing/"><span class="pill" style="background:#8A3B2E">05</span><b>AI 行銷術</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../video/"><span class="pill" style="background:#2B2D42">06</span><b>AI 影音</b><span class="arr" aria-hidden="true">→</span></a><a class="glass other tilt" data-tilt="6" href="../vibe/"><span class="pill" style="background:#1F6F5C">07</span><b>Vibe Coding 與 3D 互動設計</b><span class="arr" aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="glass mini-invite reveal">
+      <div><h2>把「AI 基礎」帶到你的單位。</h2><p>企業內訓、公部門研習、大專院校講座，都可以來信討論。</p></div>
+      <div class="cta-row" style="margin:0">
+        <a class="book lg" href="mailto:trj3mmm@gmail.com?subject=%E6%8E%88%E8%AA%B2%E9%82%80%E7%B4%84%EF%BC%9AAI%20%E5%9F%BA%E7%A4%8E"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>寫信邀課</a>
+        <a class="ghost" href="../../aboutme/">看講師經歷 →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap sec" id="faq">
     <div class="sec-head">
       <div><h2>AI 基礎常見問題</h2></div>
@@ -112,8 +251,28 @@
       </details>
     </div>
   </section>
-
-  <p><a href="../../aboutme/">關於講師 →</a></p>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>J3M 數學行銷人｜AI 工具教學與行銷自動化顧問。本站以 GitHub Pages 靜態託管，內容持續增補；手冊中的參數取自實際專案，請依自己的素材重新推導。</p>
+    <nav aria-label="站外連結">
+      <a class="navlink" href="../../">教學資源站 →</a>
+      <a class="navlink" href="../../aboutme/">關於 J3M →</a>
+      <a class="soc round" href="https://www.youtube.com/@J3M_AI" target="_blank" rel="noopener" aria-label="YouTube @J3M_AI"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+      <a class="soc round" href="https://www.threads.com/@j3m_ai" target="_blank" rel="noopener" aria-label="Threads @j3m_ai"><svg aria-hidden="true"><use href="#i-th"/></svg></a>
+      <a class="soc round" href="https://www.facebook.com/trj3m" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+      <a class="soc round" href="https://www.instagram.com/j3m_ai/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <a class="soc round" href="mailto:trj3mmm@gmail.com" aria-label="寄信給 J3M"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <a class="navlink" href="#top">回到頂部 ↑</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script type="module">
+import { mountStack } from '../../assets/j3m-stack.js';
+mountStack([{"kicker": "本節大綱 ➊", "title": "資料筆記助理", "desc": "用 Gemini Notebook整理大量資料，直接產出心智圖、Podcast、教學影片與互動式報告", "foot": "往下看 ↓", "color": "#2c333e", "motif": 0, "mark": "➊", "href": "#courses", "ext": false, "tip": {"title": "➊ 資料筆記助理", "body": "用 Gemini Notebook整理大量資料，直接產出心智圖、Podcast、教學影片與互動式報告", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➋", "title": "Google X Gemini 整合", "desc": "把 Gmail、日曆、Tasks 串起來，讓數位助理幫你收斂信件與行程", "foot": "往下看 ↓", "color": "#262c36", "motif": 0, "mark": "➋", "href": "#courses", "ext": false, "tip": {"title": "➋ Google X Gemini 整合", "body": "把 Gmail、日曆、Tasks 串起來，讓數位助理幫你收斂信件與行程", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➌", "title": "Claude 入門", "desc": "認識 Cowork 與一般對話合併後的最新操作介面，分清楚純對話（省額度）、處理資料夾與連接器、產出 Design／Artifacts 成品的使用時機，並學會在限定單一資料夾範圍內安全操作", "foot": "往下看 ↓", "color": "#21252e", "motif": 0, "mark": "➌", "href": "#courses", "ext": false, "tip": {"title": "➌ Claude 入門", "body": "認識 Cowork 與一般對話合併後的最新操作介面，分清楚純對話（省額度）、處理資料夾與連接器、產出 Design／Artifacts 成品的使用時機，並學會在限定單一資料夾範圍內安全操作", "go": "點擊往下看 ↓"}}, {"kicker": "本節大綱 ➍", "title": "AI 技能複製術", "desc": "分清楚 Agent、Skill、MCP 與 Plugin 的差別，把手動跑順的工作 SOP 封裝成可重複呼叫的 Skill", "foot": "往下看 ↓", "color": "#1b1f25", "motif": 0, "mark": "➍", "href": "#courses", "ext": false, "tip": {"title": "➍ AI 技能複製術", "body": "分清楚 Agent、Skill、MCP 與 Plugin 的差別，把手動跑順的工作 SOP 封裝成可重複呼叫的 Skill", "go": "點擊往下看 ↓"}}]);
+</script>
 </body>
 </html>
