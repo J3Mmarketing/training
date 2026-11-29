@@ -107,6 +107,11 @@ a{text-underline-offset:.22em}
 .hero-text{position:relative;max-width:580px;pointer-events:auto;padding:48px 0 72px}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 82%,transparent) 32%,transparent 58%)}
 @media (max-width:900px){.hero::before{background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--bg) 85%,transparent) 52%,var(--bg) 70%)}}
+/* 品牌署名：取代標題上方的小膠囊，放在標題與說明之後 */
+.byline{display:flex;align-items:center;gap:12px;margin:22px 0 0}
+.byline .seal{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#14171C;font-family:var(--f-mono);font-size:13px;font-weight:700;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+.byline b{display:block;font-size:15px;font-weight:700;line-height:1.4;color:var(--ink)}
+.byline small{display:block;font-family:var(--f-mono);font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--muted)}
 .kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--ink-2);letter-spacing:.04em}
 .kicker i{width:8px;height:8px;border-radius:50%;background:var(--gold);font-style:normal}
 h1{margin:0;font-weight:900;font-size:clamp(46px,8.4vw,104px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere;
