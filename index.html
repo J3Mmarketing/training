@@ -176,7 +176,10 @@
 <script src="assets/j3m.js"></script>
 <style>
 /* 最新上架 */
+.hero h1{white-space:nowrap}
 .latest{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
+.latest:has(> :nth-child(2):last-child){grid-template-columns:1.25fr 1fr}
+.latest:has(> :only-child){grid-template-columns:minmax(0,560px)}
 .feat{display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:24px;border-radius:22px;color:#fff;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.12);box-shadow:var(--lift)}
 .feat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 40%,rgba(0,0,0,.35))}
 .feat .head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;opacity:.9}
@@ -298,7 +301,7 @@
 
   <section class="wrap sec" id="latest">
     <div class="sec-head reveal">
-      <div><span class="label">Latest · 最新上架</span><h2>最近上架的教材</h2></div>
+      <div><h2>最近上架的教材</h2></div>
       <p>新教材會先出現在這裡，也收在下方對應的主題裡。</p>
     </div>
     <div class="latest" id="feats"></div>
@@ -306,7 +309,7 @@
 
   <section class="wrap sec" id="topics">
     <div class="sec-head reveal">
-      <div><span class="label">Topics · 教學主題</span><h2><span id="topicTotal">7</span> 個教學主題</h2></div>
+      <div><h2><span id="topicTotal">7</span> 個教學主題</h2></div>
       <p>我的教學採主題式，每個主題都能開成一堂課，只解決一個問題；YouTube 的「一分鐘解決一個問題」是其中的短版本。滑過卡片，背景對應的 3D 主題卡會抽出來；點教材直接開啟，完整說明在主題頁。</p>
     </div>
     <div class="tabs" role="tablist" aria-label="總覽切換">
@@ -381,7 +384,7 @@
 
   <section class="wrap sec" id="share">
     <div class="sec-head reveal">
-      <div><span class="label">Share · AI 小知識</span><h2>AI 小知識</h2></div>
+      <div><h2>AI 小知識</h2></div>
       <p>依熱門 AI 工具分類成圖卡，點進去翻閱各工具的重點。</p>
     </div>
     <a class="tile-link" href="topic/knowledge/"><span>看 AI 小知識</span><span aria-hidden="true">→</span></a>
@@ -389,7 +392,7 @@
 
   <section class="wrap sec" id="faq">
     <div class="sec-head reveal">
-      <div><span class="label">FAQ · 常見問題</span><h2>關於本站的常見問題</h2></div>
+      <div><h2>關於本站的常見問題</h2></div>
     </div>
     <div class="faq">
       <details open>
@@ -420,7 +423,7 @@
   <section class="wrap sec" id="invite">
     <div class="invite glass reveal">
       <div>
-        <span class="label">Workshop · 授課邀約</span>
+        
         <h2>把這些教材，帶到你的單位上一堂課。</h2>
         <p>已經上過課的學員，請直接在這裡領取對應教材；還沒上過的，歡迎邀請我到你的企業或單位開課，把這套方法帶進團隊。企業內訓、公部門研習、大專院校講座皆可。</p>
         <p class="who">教過：新北市政府警察局、臺中市政府、勞動力發展署，中興、逢甲、弘光等大學，以及鄉林集團、大雅廚具等企業內訓。</p>
