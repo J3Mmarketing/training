@@ -232,6 +232,19 @@
 .mat-group:first-child{margin-top:0}
 .mat-group h3{margin:0 0 12px;font-size:20px;font-weight:900}
 .mat-empty{color:var(--muted);font-size:14px;margin:0}
+#panel-courses h3 a{text-decoration:none}
+#panel-courses .course-list li{position:relative;transition:transform .2s ease}
+#panel-courses .course-list li:hover{transform:translateX(4px)}
+#panel-courses strong a,#matAll li a{text-decoration:none}
+#panel-courses strong a::after{content:'';position:absolute;inset:0;border-radius:14px}
+#panel-courses h3 a:hover,#panel-courses strong a:hover{text-decoration:underline}
+#panel-courses .course-list li span:not(.go){flex:1;min-width:0;text-align:right;white-space:normal}
+#panel-courses .course-list .go{color:var(--accent-text,#7A5800);font-weight:700}
+.course-mats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.course-mats b{font-size:14px;color:var(--muted)}
+.course-mats a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+.course-mats a:hover{border-color:var(--gold)}
+@media (max-width:640px){#panel-courses .course-list li{display:grid;grid-template-columns:minmax(0,1fr) auto}#panel-courses .course-list li strong{grid-column:1}#panel-courses .course-list li span:not(.go){grid-column:1;text-align:left}#panel-courses .course-list .go{grid-column:2;grid-row:1}}
 </style>
 </head>
 <body id="top">
@@ -566,6 +579,24 @@
         return '<li><a ' + linkAttrs(it) + '><strong>' + esc(it.title) + '</strong></a><span>' + esc(it.desc) + '</span></li>';
       }).join('') + '</ul>' : '<p class="mat-empty">補充教材整理中</p>') + '</div>';
   }).join('');
+  /* 課程總覽：課名連到主題頁的課程段落，每組下方列出對應的補充教材 */
+  document.querySelectorAll('#panel-courses .mat-group').forEach(function (g) {
+    var name = g.querySelector('h3').textContent.trim();
+    var t = TEACH.filter(function (x) { return x.name === name; })[0];
+    if (!t) return;
+    var page = 'topic/' + t.slug + '/';
+    g.querySelector('h3').innerHTML = '<a href="' + page + '">' + esc(t.name) + ' <span aria-hidden="true">→</span></a>';
+    g.querySelectorAll('li').forEach(function (li) {
+      var st = li.querySelector('strong');
+      st.innerHTML = '<a href="' + page + '#courses">' + esc(st.textContent) + '</a>';
+      li.insertAdjacentHTML('beforeend', '<span class="go" aria-hidden="true">→</span>');
+    });
+    var items = ITEMS.filter(function (it) { return it.topic === t.id; });
+    if (items.length) g.insertAdjacentHTML('beforeend', '<div class="course-mats"><b>補充教材</b>' + items.map(function (it) {
+      return '<a ' + linkAttrs(it) + '>' + esc(it.title) + ' <span aria-hidden="true">' + arrow(it) + '</span></a>';
+    }).join('') + '</div>');
+  });
+
   var tabBtns = document.querySelectorAll('.tab');
   tabBtns.forEach(function (b) {
     b.addEventListener('click', function () {
