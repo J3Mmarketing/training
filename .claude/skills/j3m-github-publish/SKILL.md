@@ -1,6 +1,6 @@
 ---
 name: j3m-github-publish
-description: 將 J3M 的課程教材、互動工具或 demo 網頁上傳到 GitHub（J3Mmarketing/training）並發布到教學資源站 https://j3mmarketing.github.io/training/ 時使用。涵蓋分支規則、資料夾結構、首頁主題框與分類頁的產生方式、提交身分、推送後驗證，以及理財規劃器各版本的同步規則。只要使用者提到「上傳 GitHub」「放到教學資源站」「加到目錄頁」「更新網站」，就應使用本 skill。
+description: 將 J3M 的課程教材、互動工具或 demo 網頁上傳到 GitHub（J3Mmarketing/training）並發布到教學資源站 https://j3mmarketing.github.io/training/ 時使用。涵蓋分支規則、資料夾結構、首頁主題與主題頁的更新方式、提交身分、推送後驗證，以及理財規劃器各版本的同步規則。只要使用者提到「上傳 GitHub」「放到教學資源站」「加到目錄頁」「更新網站」，就應使用本 skill。
 ---
 
 # J3M 教學資源站發布規則
@@ -14,8 +14,8 @@ description: 將 J3M 的課程教材、互動工具或 demo 網頁上傳到 GitH
 | 發布分支 | **`gh-pages`**：網站只從這個分支發布，所有要上線的內容都推到這裡 |
 | `main` 分支 | 僅作備份，不會出現在網站上。README.md 是舊版教材，不是目錄頁 |
 
-- 不要以為 `main` 的 README 是目錄頁。真正的目錄頁是 `gh-pages` 的 `index.html`（標題「J3M 教學資源站」，由 `_build/build_home.py` 產生的五大主題首頁）。
-- 動手前先 `git fetch origin gh-pages`，確認目前收錄了哪些卡片與資料夾。
+- 不要以為 `main` 的 README 是目錄頁。真正的目錄頁是 `gh-pages` 的 `index.html`（標題以「J3M 教學資源站」開頭，收錄 7 個教學主題與 AI 小知識）。
+- 動手前先 `git fetch origin gh-pages`，確認目前收錄了哪些教材與資料夾。
 
 ## 二、資料夾結構
 
@@ -23,59 +23,68 @@ description: 將 J3M 的課程教材、互動工具或 demo 網頁上傳到 GitH
 
 ```
 gh-pages/
-├── index.html            ← 首頁：五大主題框架（由 _build 產生，不要手改）
-├── topic/                ← 分類頁（由 _build 產生，不要手改）
-│   ├── slides/           ← AI 簡報術
-│   ├── video/            ← AI 影片
-│   ├── vibe/             ← Vibe Coding
-│   ├── knowledge/        ← AI 小知識
-│   └── course/           ← 課程教材
-├── _build/build_home.py  ← 首頁與分類頁的產生器（Jekyll 不會發布底線開頭的資料夾）
-├── about/                ← 關於 J3M
-├── slide-craft/  slide-styles/        ← AI 簡報術的教材
-├── shorts-subtitle/  motion-craft/    ← AI 影片的教材
-├── finance-planner/                   ← Vibe Coding 的教材
-├── ai-knowledge/                      ← AI 小知識的教材
-└── aipmp/  ai-evolution/              ← 課程教材的教材
+├── index.html            ← 首頁：主題與教材資料寫在頁內的 TOPICS、ITEMS
+├── topic/                ← 主題頁
+│   ├── basic/            ← 01 AI 基礎
+│   ├── workplace/        ← 02 AI 職場應用
+│   ├── slides/           ← 03 AI 簡報術
+│   ├── line/             ← 04 LINE AI 應用與後台系統
+│   ├── marketing/        ← 05 AI 行銷術
+│   ├── video/            ← 06 AI 影音
+│   ├── vibe/             ← 07 Vibe Coding 與 3D 互動設計
+│   ├── knowledge/        ← 08 AI 小知識（分享頁，不列入教學主題）
+│   ├── course/           ← 舊網址，轉址到 workplace/
+│   └── 3d/               ← 舊網址，轉址到 vibe/
+├── assets/               ← 共用樣式、互動、3D 畫卡元件與 LINE@ QR code
+├── aboutme/              ← 關於 J3M
+├── about/                ← 舊網址，轉址到 aboutme/
+├── privacy/              ← YouTube 數據工具的隱私權政策
+├── sitemap.xml  robots.txt
+├── _build/build_home.py  ← 舊版五大主題的產生器，已與現況不符，不要執行
+├── aipmp/  ai-evolution/                                        ← AI 職場應用的教材
+├── slide-craft/  slide-styles/  ai-slides-onepage/  bi-chart-atlas/  ← AI 簡報術的教材
+├── line-assistant/  line-bot/                                   ← LINE AI 應用與後台系統的教材
+├── shorts-subtitle/  motion-craft/                              ← AI 影音的教材
+├── finance-planner/  form-craft/  3d-studio/  splitease/        ← Vibe Coding 與 3D 互動設計的教材
+└── ai-knowledge/                                                ← AI 小知識的教材
 ```
 
 - 資料夾名稱使用小寫英文與連字號（kebab-case），不使用中文或空格。
 - 教材資料夾放在根目錄，不放進 `topic/`；連結使用相對路徑。
 - 教材頁頂部的 eyebrow 放回首頁連結 `href="../"`，格式：`J3M 教學資源站 · 主題名稱 · 英文名稱`。
 
-## 三、首頁與分類頁
+## 三、首頁與主題頁
 
-網站分三層：首頁（五個主題框）→ 分類頁 `topic/<主題>/`（該主題的完整教材卡片）→ 教材頁。
+網站分三層：首頁 → 主題頁 `topic/<主題>/`（該主題的完整教材卡片與收錄課程）→ 教材頁。
 
-- 首頁每個主題框只顯示：編號、主題名稱、一句簡介、三點大綱、「本節收錄」清單（類型、標題、副標）。不放教材的長說明與標籤。
-- 分類頁顯示該主題所有教材的完整卡片（類型、標題、副標、說明、四個標籤），底部連到其他主題。
-- 主題順序固定為：AI 簡報術、AI 影片、Vibe Coding、AI 小知識、課程教材。
+- 首頁的教材清單、最新上架與 3D 主題卡，由 `index.html` 內的 `TOPICS` 與 `ITEMS` 資料在瀏覽器端產生。
+- 主題頁顯示該主題所有教材的完整卡片（類型、標題、副標、說明、四個標籤）。教學主題頁底部連到其他主題。
+- 教學主題順序為：AI 基礎、AI 職場應用、AI 簡報術、LINE AI 應用與後台系統、AI 行銷術、AI 影音、Vibe Coding 與 3D 互動設計。AI 小知識在 `TOPICS` 中標示 `share: true`，不列入教學主題。
+- **不要執行 `_build/build_home.py`**：它仍是五大主題的舊版資料，執行後會覆寫現行的 `index.html` 與部分主題頁。
 
 ### 3.1 新增教材的步驟
 
-首頁與分類頁都由 `_build/build_home.py` 的 `SECTIONS` 資料產生，**不要直接編輯 `index.html` 或 `topic/` 內的 HTML**。
-
-1. 在對應主題的 `items` 清單最後加入一筆：
-   ```python
-   dict(href="資料夾名稱/", title="教材標題", sub="一句話副標", kind="圖鑑", new=True,
-        desc="兩到四句說明：解決什麼問題、包含哪些內容、學員能帶走什麼。",
-        tags=["標籤一","標籤二","標籤三","標籤四"]),
+1. 建立教材資料夾 `資料夾名稱/index.html`。
+2. 在首頁 `index.html` 的 `ITEMS` 加入一筆，`no` 接續該主題的編號：
+   ```js
+   { topic: 'vibe', no: '07', title: '教材標題', desc: '一句話副標', path: '資料夾名稱/', date: 'YYYY-MM-DD', fig: '12', unit: '種元件' },
    ```
-2. `kind` 使用：圖鑑、手冊、講義、工具、書櫃、範例。外部連結加 `ext=True`，`href` 填完整網址。
-3. `new=True` 只給最新上架的教材；新增時移除較舊教材的 `new`。
-4. 在 gh-pages 根目錄執行 `python3 _build/build_home.py .`，首頁、分類頁、份數與編號會一起更新。
-5. 以桌機與手機寬度各檢查一次首頁與分類頁，確認沒有橫向捲動。
+   站外連結不用 `path`，改用 `ext: true` 與 `href`（完整網址）。
+3. 首頁的「新」標記依 `date` 自動判斷：30 天內、最多 3 筆（`NEW_DAYS`、`NEW_MAX`），不需手動設定。
+4. 在 `topic/<主題>/index.html` 加入對應的教材卡片，並更新頁面上的教材份數，以及頁尾 `mountStack` 的 3D 畫卡資料。卡片上的 `NEW` 標籤寫在 HTML 內，不會自動移除。目前使用的類型有：圖鑑、手冊、講義、工具、書櫃、範例、示範、互動教材。
+5. 在 `sitemap.xml` 加入新教材的網址。
+6. 以桌機與手機寬度各檢查一次首頁與主題頁，確認沒有橫向捲動。
 
 ### 3.2 新增或調整主題
 
-- 在 `SECTIONS` 中新增一筆主題：`id`（資料夾名）、`name`、`en`、`color`、`intro`、`outline`（三點大綱）、`items`。
-- 主題在清單中的順序就是首頁與導覽列的順序。
-- 執行產生器後，`topic/<id>/` 會自動建立；刪除主題時，同時刪除對應的 `topic/<id>/` 資料夾。
+- 在首頁的 `TOPICS` 新增或修改一筆主題：`id`、`slug`（資料夾名）、`no`、`en`、`name`、`color`、`cover`、`pattern`、`psize`、`intro`、`outline`。
+- 主題頁不會隨首頁資料自動建立，需另外新增 `topic/<slug>/index.html`，並同步更新首頁的靜態主題索引、各主題頁內的主題連結與 `sitemap.xml`。
+- 主題更名或合併而更換網址時，舊網址保留轉址頁（現有例子：`topic/course/`、`topic/3d/`）。
 
 ### 3.3 文案原則
 
 - 文案遵循 J3M 語氣：繁體中文全形標點、英數前後留空格、不使用 emoji、理性專業。
-- 首頁的 `sub` 控制在 15 字左右；長說明只寫在 `desc`。
+- 首頁 `ITEMS` 的 `desc` 控制在 15 字左右；長說明只寫在主題頁的教材卡片。
 - 不修改既有教材的內容與順序，除非使用者明確要求。
 
 ## 四、獨立網頁的必要處理
